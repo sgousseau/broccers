@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuites name="cahier-1783417854334" tests="72" failures="0" skipped="3" time="1">
+<testsuites name="cahier-1783428675828" tests="73" failures="0" skipped="3" time="0">
   <testsuite name="Auth/RBAC" tests="4" failures="0" time="0.000">
     <testcase name="AUTH-01 · PIN valide → JWT" classname="Auth/RBAC"/>
     <testcase name="AUTH-02 · endpoint protégé sans token → 401" classname="Auth/RBAC"/>
@@ -46,9 +46,10 @@
     <testcase name="MNU-06 · téléchargement PDF REST (auth)" classname="Carte"/>
     <testcase name="MNU-07 · coût matière d&apos;un item" classname="Carte"/>
   </testsuite>
-  <testsuite name="TUI" tests="2" failures="0" time="0.000">
+  <testsuite name="TUI" tests="3" failures="0" time="0.000">
     <testcase name="TUI-01 · la TUI lit via le control server et rend l&apos;équipe créée" classname="TUI"/>
     <testcase name="TUI-02 · les compteurs rendus correspondent à l&apos;état serveur" classname="TUI"/>
+    <testcase name="TUI-03 · après création + refresh, équipe ET journal reflètent l&apos;action" classname="TUI"/>
   </testsuite>
   <testsuite name="Cuisine" tests="5" failures="0" time="0.000">
     <testcase name="KIT-01 · parser un ticket (IA — gracieux)" classname="Cuisine"/>

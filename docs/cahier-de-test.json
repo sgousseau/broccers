@@ -1,18 +1,18 @@
 {
   "run": {
-    "id": "cahier-1783417854334",
-    "startedAt": "2026-07-07T11:50:54.334853",
-    "completedAt": "2026-07-07T11:50:56.009103",
-    "durationSeconds": 1,
+    "id": "cahier-1783428675828",
+    "startedAt": "2026-07-07T14:51:15.828028",
+    "completedAt": "2026-07-07T14:51:16.505042",
+    "durationSeconds": 0,
     "status": "ok",
     "totalSuites": 15,
     "passedSuites": 15,
     "failedSuites": 0,
-    "totalTests": 72,
-    "passedTests": 69,
+    "totalTests": 73,
+    "passedTests": 70,
     "failedTests": 0,
     "skippedTests": 3,
-    "gitSha": "422f8bf",
+    "gitSha": "a4fe164",
     "gitBranch": "feat/sg-frameworks-cli-tui-cahier",
     "notes": "Cahier E2E — méthode SG (dart test, serveur in-process)."
   },
@@ -659,8 +659,8 @@
       "tier": "A",
       "filePath": "TUI",
       "passed": true,
-      "total": 2,
-      "passedCount": 2,
+      "total": 3,
+      "passedCount": 3,
       "failedCount": 0,
       "durationMs": 0,
       "cases": [
@@ -703,6 +703,30 @@
           ],
           "screenshots": [],
           "actions": []
+        },
+        {
+          "id": 37,
+          "name": "TUI-03 · après création + refresh, équipe ET journal reflètent l'action",
+          "passed": true,
+          "skipped": false,
+          "failReason": null,
+          "testOrder": 3,
+          "specRefs": [
+            {
+              "refType": "cahier",
+              "refValue": "TUI-03"
+            }
+          ],
+          "screenshots": [
+            {
+              "fileName": "tui-refresh.svg",
+              "description": "Après création + refresh : équipe + journal reflètent l'action pilotée",
+              "byteSize": null,
+              "sha256": null,
+              "stepOrder": 1
+            }
+          ],
+          "actions": []
         }
       ]
     },
@@ -720,7 +744,7 @@
       "durationMs": 0,
       "cases": [
         {
-          "id": 37,
+          "id": 38,
           "name": "KIT-01 · parser un ticket (IA — gracieux)",
           "passed": true,
           "skipped": false,
@@ -736,7 +760,7 @@
           "actions": []
         },
         {
-          "id": 38,
+          "id": 39,
           "name": "KIT-02 · lister les tickets",
           "passed": true,
           "skipped": false,
@@ -752,7 +776,7 @@
           "actions": []
         },
         {
-          "id": 39,
+          "id": 40,
           "name": "KIT-03 · récupérer un ticket",
           "passed": false,
           "skipped": true,
@@ -768,7 +792,7 @@
           "actions": []
         },
         {
-          "id": 40,
+          "id": 41,
           "name": "KIT-04 · envoyer le ticket en cuisine",
           "passed": false,
           "skipped": true,
@@ -784,7 +808,7 @@
           "actions": []
         },
         {
-          "id": 41,
+          "id": 42,
           "name": "KIT-05 · lister les tâches de cuisson",
           "passed": true,
           "skipped": false,
@@ -815,7 +839,7 @@
       "durationMs": 0,
       "cases": [
         {
-          "id": 42,
+          "id": 43,
           "name": "SHO-01 · créer une liste de courses",
           "passed": true,
           "skipped": false,
@@ -831,7 +855,7 @@
           "actions": []
         },
         {
-          "id": 43,
+          "id": 44,
           "name": "SHO-02 · ajouter un article",
           "passed": true,
           "skipped": false,
@@ -847,7 +871,7 @@
           "actions": []
         },
         {
-          "id": 44,
+          "id": 45,
           "name": "SHO-03 · lister les articles",
           "passed": true,
           "skipped": false,
@@ -863,7 +887,7 @@
           "actions": []
         },
         {
-          "id": 45,
+          "id": 46,
           "name": "SHO-04 · cocher un article",
           "passed": true,
           "skipped": false,
@@ -879,7 +903,7 @@
           "actions": []
         },
         {
-          "id": 46,
+          "id": 47,
           "name": "SHO-05 · décocher un article",
           "passed": true,
           "skipped": false,
@@ -895,7 +919,7 @@
           "actions": []
         },
         {
-          "id": 47,
+          "id": 48,
           "name": "SHO-06 · créer un fournisseur",
           "passed": true,
           "skipped": false,
@@ -911,7 +935,7 @@
           "actions": []
         },
         {
-          "id": 48,
+          "id": 49,
           "name": "SHO-07 · lister les fournisseurs",
           "passed": true,
           "skipped": false,
@@ -942,7 +966,7 @@
       "durationMs": 0,
       "cases": [
         {
-          "id": 49,
+          "id": 50,
           "name": "ECO-01 · définir un taux horaire",
           "passed": true,
           "skipped": false,
@@ -958,7 +982,7 @@
           "actions": []
         },
         {
-          "id": 50,
+          "id": 51,
           "name": "ECO-02 · lister les taux",
           "passed": true,
           "skipped": false,
@@ -974,7 +998,7 @@
           "actions": []
         },
         {
-          "id": 51,
+          "id": 52,
           "name": "ECO-03 · enregistrer une conso staff",
           "passed": true,
           "skipped": false,
@@ -990,7 +1014,7 @@
           "actions": []
         },
         {
-          "id": 52,
+          "id": 53,
           "name": "ECO-04 · coût d'un shift",
           "passed": true,
           "skipped": false,
@@ -1006,7 +1030,7 @@
           "actions": []
         },
         {
-          "id": 53,
+          "id": 54,
           "name": "ECO-05 · pourboire sur un shift",
           "passed": true,
           "skipped": false,
@@ -1037,7 +1061,7 @@
       "durationMs": 0,
       "cases": [
         {
-          "id": 54,
+          "id": 55,
           "name": "IA-01 · question IA gérée gracieusement",
           "passed": true,
           "skipped": false,
@@ -1053,7 +1077,7 @@
           "actions": []
         },
         {
-          "id": 55,
+          "id": 56,
           "name": "IA-02 · briefing géré gracieusement",
           "passed": true,
           "skipped": false,
@@ -1069,7 +1093,7 @@
           "actions": []
         },
         {
-          "id": 56,
+          "id": 57,
           "name": "IA-03 · onboarding generate (IA — gracieux)",
           "passed": true,
           "skipped": false,
@@ -1085,7 +1109,7 @@
           "actions": []
         },
         {
-          "id": 57,
+          "id": 58,
           "name": "IA-04 · onboarding list",
           "passed": true,
           "skipped": false,
@@ -1101,7 +1125,7 @@
           "actions": []
         },
         {
-          "id": 58,
+          "id": 59,
           "name": "IA-05 · onboarding check",
           "passed": false,
           "skipped": true,
@@ -1132,7 +1156,7 @@
       "durationMs": 0,
       "cases": [
         {
-          "id": 59,
+          "id": 60,
           "name": "JRN-01 · événements enregistrés (>=1)",
           "passed": true,
           "skipped": false,
@@ -1148,7 +1172,7 @@
           "actions": []
         },
         {
-          "id": 60,
+          "id": 61,
           "name": "JRN-02 · actor/action présents",
           "passed": true,
           "skipped": false,
@@ -1164,7 +1188,7 @@
           "actions": []
         },
         {
-          "id": 61,
+          "id": 62,
           "name": "JRN-03 · id d'événement = UUID v7 triable",
           "passed": true,
           "skipped": false,
@@ -1180,7 +1204,7 @@
           "actions": []
         },
         {
-          "id": 62,
+          "id": 63,
           "name": "JRN-04 · filtre par action",
           "passed": true,
           "skipped": false,
@@ -1211,7 +1235,7 @@
       "durationMs": 0,
       "cases": [
         {
-          "id": 63,
+          "id": 64,
           "name": "SG-01 · IDs shift en UUID v7",
           "passed": true,
           "skipped": false,
@@ -1227,7 +1251,7 @@
           "actions": []
         },
         {
-          "id": 64,
+          "id": 65,
           "name": "SG-02 · Result success = {type,result}",
           "passed": true,
           "skipped": false,
@@ -1243,7 +1267,7 @@
           "actions": []
         },
         {
-          "id": 65,
+          "id": 66,
           "name": "SG-03 · échec = {type,message}",
           "passed": true,
           "skipped": false,
@@ -1274,7 +1298,7 @@
       "durationMs": 0,
       "cases": [
         {
-          "id": 66,
+          "id": 67,
           "name": "RST-01 · GET /api/employees",
           "passed": true,
           "skipped": false,
@@ -1290,7 +1314,7 @@
           "actions": []
         },
         {
-          "id": 67,
+          "id": 68,
           "name": "RST-02 · GET /api/events",
           "passed": true,
           "skipped": false,
@@ -1306,7 +1330,7 @@
           "actions": []
         },
         {
-          "id": 68,
+          "id": 69,
           "name": "RST-03 · GET /api/menu/cards",
           "passed": true,
           "skipped": false,
@@ -1322,7 +1346,7 @@
           "actions": []
         },
         {
-          "id": 69,
+          "id": 70,
           "name": "RST-04 · GET /api/settings",
           "passed": true,
           "skipped": false,
@@ -1338,7 +1362,7 @@
           "actions": []
         },
         {
-          "id": 70,
+          "id": 71,
           "name": "RST-05 · GET /api/shopping/lists",
           "passed": true,
           "skipped": false,
@@ -1354,7 +1378,7 @@
           "actions": []
         },
         {
-          "id": 71,
+          "id": 72,
           "name": "RST-06 · GET /api/system/db-info",
           "passed": true,
           "skipped": false,
@@ -1385,7 +1409,7 @@
       "durationMs": 0,
       "cases": [
         {
-          "id": 72,
+          "id": 73,
           "name": "COV-01 · toute commande du registre est exercée",
           "passed": true,
           "skipped": false,

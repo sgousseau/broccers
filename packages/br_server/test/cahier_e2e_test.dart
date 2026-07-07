@@ -220,6 +220,24 @@ void main() {
         detail('employees_count=$count reflété dans la frame');
       }));
 
+  test('TUI-03 · input piloté → journal/observability reflété → screenshot', () => cas('TUI-03', 'TUI', 'après création + refresh, équipe ET journal reflètent l\'action', () async {
+        final api = BrApiClient(baseUrl: Uri.parse(baseUrl));
+        // INPUT : action pilotée via le control server.
+        expectSuccess(await cmd('employee create --name "Chef Test" --roles cook --default-role cook'));
+        // REFRESH (effet de la touche « r ») : la TUI relit l'état.
+        final data = await brTuiFetch(api);
+        final frame = brTuiRender(data, cols: 92, baseUrl: Uri.parse(baseUrl));
+        // OBSERVABILITY : le journal (équivalent analytics de la TUI) est lu et rendu.
+        check(!frame.contains('aucun événement'), 'journal vide — observability non reflétée');
+        // ÉTAT : le nouvel employé piloté apparaît dans le rendu.
+        check(frame.contains('Chef Test'), 'le refresh ne reflète pas l\'employé créé');
+        await writeShot(outDir, 'tui-refresh.svg',
+            ansiFrameToSvg(frame, label: 'br-tui · après refresh'));
+        attachShot('TUI-03', 'tui-refresh.svg',
+            description: 'Après création + refresh : équipe + journal reflètent l\'action pilotée');
+        detail('Chef Test + journal reflétés');
+      }));
+
   // ── Cuisine (ticket parse = IA) ─────────────────────────────────────────────
   test('KIT-01 · ticket parse (IA)', () => cas('KIT-01', 'Cuisine', 'parser un ticket (IA — gracieux)', () async {
         final r = await cmd('ticket parse --text "table 5 deux ricards une entrecôte" --table 5');

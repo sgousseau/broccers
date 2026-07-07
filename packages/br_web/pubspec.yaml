@@ -32,6 +32,11 @@ dependencies:
   flutter_riverpod: ^2.4.0
 
 dev_dependencies:
+  sg_analytics:
+    git:
+      url: git@github-perso:sgousseau/sg-packages.git
+      ref: main
+      path: packages/sg_analytics
   golden_toolkit: ^0.15.0
   flutter_test:
     sdk: flutter

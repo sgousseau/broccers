@@ -13,6 +13,7 @@ import 'package:br_web/src/br_sg.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:golden_toolkit/golden_toolkit.dart';
+import 'package:sg_analytics/sg_analytics.dart';
 
 SgEmployee _emp(String id, String name, Set<SgEmployeeRole> roles,
         SgEmployeeRole def, double hours) =>
@@ -62,6 +63,60 @@ void _size(WidgetTester tester) {
   addTearDown(tester.view.resetDevicePixelRatio);
 }
 
+/// Formulaire « créer un employé » avec les vrais composants (SgTextField +
+/// SgButton) et **tracking analytics réel** : au clic, on `track()` l'événement.
+class _CreateForm extends StatefulWidget {
+  const _CreateForm();
+  @override
+  State<_CreateForm> createState() => _CreateFormState();
+}
+
+class _CreateFormState extends State<_CreateForm> {
+  final _ctrl = TextEditingController();
+  String? _created;
+
+  @override
+  Widget build(BuildContext context) => Scaffold(
+        appBar: AppBar(title: const Text('Nouvel employé')),
+        body: Padding(
+          padding: const EdgeInsets.all(16),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              SgTextField(controller: _ctrl, label: 'Nom de l\'employé'),
+              const SizedBox(height: 12),
+              SgButton(
+                label: 'Créer',
+                icon: Icons.person_add,
+                onPressed: () {
+                  final name = _ctrl.text.trim();
+                  // ANALYTICS : l'interaction est enregistrée (sink lisible en test).
+                  SgAnalyticsCollector().track(
+                    'broccers:employee:create:click',
+                    data: {'name': name},
+                  );
+                  setState(() => _created = name);
+                },
+              ),
+              if (_created != null) ...[
+                const SizedBox(height: 16),
+                Text('Créé : $_created',
+                    style: const TextStyle(
+                        color: BrocBrand.brocYellow,
+                        fontWeight: FontWeight.bold)),
+              ],
+            ],
+          ),
+        ),
+      );
+}
+
+Widget _formApp() => MaterialApp(
+      debugShowCheckedModeBanner: false,
+      theme: SgApp.defaultBrocTheme(),
+      home: const _CreateForm(),
+    );
+
 void main() {
   setUpAll(() async {
     // Charge les vraies polices → texte lisible dans les goldens (preuve visuelle).
@@ -104,6 +159,33 @@ void main() {
     await expectLater(
       find.byType(MaterialApp),
       matchesGoldenFile('goldens/gui-empty-roster.png'),
+    );
+  });
+
+  testWidgets('GUI-03 · clic bouton → analytics répond → screenshot (in→out)', (tester) async {
+    _size(tester);
+    SgAnalyticsCollector().clearRecentEvents();
+    await tester.pumpWidget(_formApp());
+    await tester.pumpAndSettle();
+
+    // INPUT : l'utilisateur saisit puis clique le vrai bouton.
+    await tester.enterText(find.byType(TextField), 'Marie Cook');
+    await tester.tap(find.text('Créer'));
+    await tester.pumpAndSettle();
+
+    // L'ANALYTICS a répondu correctement (le sink a enregistré l'interaction).
+    final events = SgAnalyticsCollector()
+        .recentEvents
+        .where((e) => e.uri == 'broccers:employee:create:click')
+        .toList();
+    expect(events, isNotEmpty, reason: 'analytics n\'a pas enregistré le clic');
+    expect(events.last.data['name'], 'Marie Cook');
+
+    // OUT visuel (l'UI a réagi) + preuve screenshot.
+    expect(find.text('Créé : Marie Cook'), findsOneWidget);
+    await expectLater(
+      find.byType(MaterialApp),
+      matchesGoldenFile('goldens/gui-create-analytics.png'),
     );
   });
 }
