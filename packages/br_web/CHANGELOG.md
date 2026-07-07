@@ -1,6 +1,13 @@
 # Changelog — br_web
 
 ## [0.9.0] — 2026-07-07 — Intégration sg_ui
+### Added
+- **Golden widget tests GUI** (`test/cahier_gui_golden_test.dart`, headless via
+  `flutter test`) : rendent les vrais widgets (SgListCard/SgEmptyState + thème
+  BrocBrand) à partir de données domaine `SgEmployee`, **vérifient la lecture des
+  composants** (`find.text('Marie Cook')`, `'Cuisinier, Serveur'`) et capturent
+  une preuve visuelle (`matchesGoldenFile` → `test/goldens/*.png`). `loadAppFonts`
+  (golden_toolkit) pour des goldens lisibles en CI. Surface GUI du cahier.
 ### Changed
 - **sg_ui / sg_responsive / flutter_riverpod câblés** dans br_web (les blocages
   historiques sont levés : `sg_core` est pure-Dart et les membres du workspace
