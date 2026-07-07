@@ -1,0 +1,485 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8">
+<title>Broccers — Cahier de test — cahier-1783416328326</title>
+<style>* { box-sizing: border-box; }
+:root {
+  --bg: #f6f8fa; --panel: #ffffff; --border: #e2e8f0; --ink: #0f172a;
+  --muted: #64748b; --accent: #14b8a6; --ok: #16a34a; --fail: #dc2626;
+  --tier-a: #16a34a; --tier-b: #2563eb; --tier-c: #f59e0b; --tier-todo: #f97316;
+}
+body { font: 14px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; margin: 0; color: var(--ink); background: var(--bg); }
+.topbar { position: sticky; top: 0; z-index: 10; background: var(--panel); border-bottom: 1px solid var(--border); padding: .8em 1.5em; display: flex; align-items: center; justify-content: space-between; box-shadow: 0 1px 0 rgba(0,0,0,.03); }
+.brand { display: flex; align-items: center; gap: .6em; font-size: 16px; }
+.brand .subtitle { color: var(--muted); font-size: 13px; }
+.run-meta { display: flex; align-items: center; gap: .6em; font-size: 13px; }
+.run-id { font-family: ui-monospace, Menlo, monospace; background: var(--bg); padding: .25em .55em; border-radius: 4px; border: 1px solid var(--border); }
+.badge { padding: .25em .6em; border-radius: 999px; font-weight: 600; font-size: 12px; }
+.badge.ok { background: #dcfce7; color: var(--ok); }
+.badge.fail { background: #fee2e2; color: var(--fail); }
+.muted { color: var(--muted); font-size: 12px; }
+.filters { display: flex; gap: .8em; padding: .7em 1.5em; background: var(--panel); border-bottom: 1px solid var(--border); flex-wrap: wrap; align-items: center; }
+#searchBox { flex: 1; max-width: 320px; padding: .45em .7em; border: 1px solid var(--border); border-radius: 6px; background: var(--bg); font: inherit; }
+.filter-group { display: flex; gap: 2px; background: var(--bg); border-radius: 6px; padding: 2px; border: 1px solid var(--border); }
+.filter-btn { background: transparent; border: 0; padding: .35em .7em; font: inherit; font-size: 12px; cursor: pointer; border-radius: 4px; color: var(--muted); }
+.filter-btn.active { background: var(--panel); color: var(--ink); box-shadow: 0 1px 2px rgba(0,0,0,.06); }
+.layout { display: grid; grid-template-columns: 280px 1fr; gap: 0; min-height: calc(100vh - 130px); }
+.sidebar { background: var(--panel); border-right: 1px solid var(--border); overflow-y: auto; max-height: calc(100vh - 130px); position: sticky; top: 130px; }
+.sidebar-inner { padding: 1em .7em; }
+.app-group { margin-bottom: 1em; }
+.app-label { font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); padding: .4em .6em; display: flex; justify-content: space-between; }
+.app-label .count { background: var(--bg); padding: 1px 7px; border-radius: 10px; }
+.suite-link { display: flex; align-items: center; gap: .5em; padding: .5em .6em; border-radius: 6px; text-decoration: none; color: var(--ink); font-size: 13px; }
+.suite-link:hover { background: var(--bg); }
+.suite-link.fail { color: var(--fail); }
+.suite-name { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.suite-stats { color: var(--muted); font-size: 11px; font-family: ui-monospace, Menlo, monospace; }
+.tier-badge { display: inline-block; width: 22px; text-align: center; padding: 1px 0; border-radius: 4px; font-size: 10px; font-weight: 700; color: white; flex-shrink: 0; }
+.tier-badge.t-A { background: var(--tier-a); }
+.tier-badge.t-B { background: var(--tier-b); }
+.tier-badge.t-C { background: var(--tier-c); }
+.tier-badge.t-TODO { background: var(--tier-todo); }
+.tier-badge.\? { background: var(--muted); }
+.main { padding: 1.5em 2em; max-width: 1100px; }
+.suite { background: var(--panel); border: 1px solid var(--border); border-radius: 8px; padding: 1em 1.2em; margin-bottom: 1.5em; box-shadow: 0 1px 2px rgba(0,0,0,.03); }
+.suite-header { display: flex; align-items: baseline; gap: .8em; flex-wrap: wrap; padding-bottom: .5em; border-bottom: 1px solid var(--border); margin-bottom: .8em; }
+.suite-header h2 { margin: 0; font-size: 18px; }
+.suite-header .file { font-size: 11.5px; color: var(--muted); }
+.suite-meta { display: flex; gap: 1em; margin-left: auto; font-size: 12px; color: var(--muted); font-family: ui-monospace, Menlo, monospace; }
+.case { border-left: 3px solid var(--border); padding: 0 0 0 1em; margin: .4em 0; }
+.case.ok { border-left-color: var(--ok); }
+.case.fail { border-left-color: var(--fail); }
+.case summary { display: flex; align-items: center; gap: .5em; cursor: pointer; padding: .35em 0; font-size: 13.5px; }
+.case .case-name { flex: 1; }
+.case .case-counts { color: var(--muted); font-size: 11.5px; font-family: ui-monospace, Menlo, monospace; }
+.case-section { margin: .4em 0 .6em; font-size: 13px; }
+.case-section strong { display: block; margin-bottom: .3em; color: var(--muted); font-weight: 600; font-size: 11px; text-transform: uppercase; letter-spacing: .05em; }
+ol.timeline { list-style: none; padding: 0; margin: 0; }
+ol.timeline li.step { padding: .35em .6em; margin: 3px 0; background: var(--panel); border-radius: 4px; font-size: 12px; border-left: 3px solid var(--border); display: flex; gap: .5em; align-items: center; }
+ol.timeline li.step.type-tap { border-left-color: #8b5cf6; }
+ol.timeline li.step.type-navigateTo { border-left-color: var(--tier-b); }
+ol.timeline li.step.type-expect { border-left-color: var(--ok); }
+ol.timeline li.step.type-boot { border-left-color: var(--muted); }
+ol.timeline li.step.type-enterText { border-left-color: #ec4899; }
+ol.timeline li.step.type-open { border-left-color: var(--tier-c); }
+.type-pill { background: var(--bg); border-radius: 4px; padding: 1px 6px; font-family: ui-monospace, Menlo, monospace; font-size: 11px; }
+.events { padding-left: 1.4em; margin: 0; }
+.events li { font-size: 12px; margin: 2px 0; }
+.events code { background: var(--bg); padding: 1px 6px; border-radius: 3px; font-size: 11.5px; }
+.screenshots { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: .8em; }
+.shot { margin: 0; }
+.shot img { width: 100%; border-radius: 6px; cursor: zoom-in; border: 1px solid var(--border); }
+.shot figcaption { font-size: 11px; color: var(--muted); text-align: center; margin-top: .2em; word-break: break-all; }
+.fail-reason { background: #fee2e2; color: var(--fail); padding: .6em .8em; border-radius: 4px; font-size: 12.5px; margin: .4em 0; }
+.modal { position: fixed; inset: 0; background: rgba(0,0,0,.85); z-index: 100; display: none; align-items: center; justify-content: center; cursor: zoom-out; }
+.modal.open { display: flex; }
+.modal img { max-width: 95vw; max-height: 95vh; border-radius: 4px; }
+.suite[data-hidden], .suite-link[data-hidden], .case[data-hidden] { display: none; }
+</style></head><body>
+<header class="topbar">
+  <div class="brand">
+    <strong>Broccers — Cahier de test</strong>
+    <span class="subtitle">SG Test Report</span>
+  </div>
+  <div class="run-meta">
+    <span class="run-id">cahier-1783416328326</span>
+    <span class="badge ok">67/70 tests</span>
+    <span class="muted">·</span>
+    <span class="muted">14/14 suites</span>
+    <span class="muted">· main @ 9d0a18d</span>
+  </div>
+</header>
+
+<div class="filters">
+  <input type="search" id="searchBox" placeholder="🔍 Filter…" />
+  <div class="filter-group" data-filter="status">
+    <button class="filter-btn active" data-value="all">All</button>
+    <button class="filter-btn" data-value="passed">✅ Passed</button>
+    <button class="filter-btn" data-value="failed">❌ Failed</button>
+  </div>
+  <div class="filter-group" data-filter="app">
+    <button class="filter-btn active" data-value="all">All apps</button>
+    <button class="filter-btn" data-value="broccers">Broccers</button>
+  </div>
+</div>
+
+<div class="layout">
+<aside class="sidebar"><div class="sidebar-inner">
+<div class="app-group">
+<div class="app-label">Broccers <span class="count">14</span></div>
+<a class="suite-link ok" data-app="broccers" data-status="passed" href="#suite-1"><span class="tier-badge t-A">A</span><span class="suite-name">Auth/RBAC</span><span class="suite-stats">4/4</span></a>
+<a class="suite-link ok" data-app="broccers" data-status="passed" href="#suite-2"><span class="tier-badge t-A">A</span><span class="suite-name">Système</span><span class="suite-stats">6/6</span></a>
+<a class="suite-link ok" data-app="broccers" data-status="passed" href="#suite-3"><span class="tier-badge t-A">A</span><span class="suite-name">Personnel</span><span class="suite-stats">7/7</span></a>
+<a class="suite-link ok" data-app="broccers" data-status="passed" href="#suite-4"><span class="tier-badge t-A">A</span><span class="suite-name">Shifts</span><span class="suite-stats">6/6</span></a>
+<a class="suite-link ok" data-app="broccers" data-status="passed" href="#suite-5"><span class="tier-badge t-A">A</span><span class="suite-name">Pauses</span><span class="suite-stats">4/4</span></a>
+<a class="suite-link ok" data-app="broccers" data-status="passed" href="#suite-6"><span class="tier-badge t-A">A</span><span class="suite-name">Carte</span><span class="suite-stats">7/7</span></a>
+<a class="suite-link ok" data-app="broccers" data-status="passed" href="#suite-7"><span class="tier-badge t-A">A</span><span class="suite-name">Cuisine</span><span class="suite-stats">3/5</span></a>
+<a class="suite-link ok" data-app="broccers" data-status="passed" href="#suite-8"><span class="tier-badge t-A">A</span><span class="suite-name">Courses</span><span class="suite-stats">7/7</span></a>
+<a class="suite-link ok" data-app="broccers" data-status="passed" href="#suite-9"><span class="tier-badge t-A">A</span><span class="suite-name">Économie</span><span class="suite-stats">5/5</span></a>
+<a class="suite-link ok" data-app="broccers" data-status="passed" href="#suite-10"><span class="tier-badge t-A">A</span><span class="suite-name">IA</span><span class="suite-stats">4/5</span></a>
+<a class="suite-link ok" data-app="broccers" data-status="passed" href="#suite-11"><span class="tier-badge t-A">A</span><span class="suite-name">Journal</span><span class="suite-stats">4/4</span></a>
+<a class="suite-link ok" data-app="broccers" data-status="passed" href="#suite-12"><span class="tier-badge t-A">A</span><span class="suite-name">Intégration SG</span><span class="suite-stats">3/3</span></a>
+<a class="suite-link ok" data-app="broccers" data-status="passed" href="#suite-13"><span class="tier-badge t-A">A</span><span class="suite-name">REST</span><span class="suite-stats">6/6</span></a>
+<a class="suite-link ok" data-app="broccers" data-status="passed" href="#suite-14"><span class="tier-badge t-A">A</span><span class="suite-name">Conformité</span><span class="suite-stats">1/1</span></a>
+</div>
+</div></aside>
+<main class="main">
+<section class="suite ok" id="suite-1" data-app="broccers" data-status="passed">
+<div class="suite-header">
+<span class="tier-badge t-A">A</span>
+<h2>Auth/RBAC</h2><code class="file">Auth/RBAC</code>
+<div class="suite-meta"><span>4/4 tests</span><span>0s</span></div>
+</div>
+<details class="case ok" data-name="auth-01 · pin valide → jwt" >
+<summary><span class="status-icon">✅</span><span class="case-name">AUTH-01 · PIN valide → JWT</span><span class="case-counts">0 actions · 0 events · 0 shots</span></summary>
+</details>
+<details class="case ok" data-name="auth-02 · endpoint protégé sans token → 401" >
+<summary><span class="status-icon">✅</span><span class="case-name">AUTH-02 · endpoint protégé sans token → 401</span><span class="case-counts">0 actions · 0 events · 0 shots</span></summary>
+</details>
+<details class="case ok" data-name="auth-03 · pin invalide → refus" >
+<summary><span class="status-icon">✅</span><span class="case-name">AUTH-03 · PIN invalide → refus</span><span class="case-counts">0 actions · 0 events · 0 shots</span></summary>
+</details>
+<details class="case ok" data-name="auth-04 · rate-limit après essais répétés (429)" >
+<summary><span class="status-icon">✅</span><span class="case-name">AUTH-04 · rate-limit après essais répétés (429)</span><span class="case-counts">0 actions · 0 events · 0 shots</span></summary>
+</details>
+</section>
+<section class="suite ok" id="suite-2" data-app="broccers" data-status="passed">
+<div class="suite-header">
+<span class="tier-badge t-A">A</span>
+<h2>Système</h2><code class="file">Système</code>
+<div class="suite-meta"><span>6/6 tests</span><span>0s</span></div>
+</div>
+<details class="case ok" data-name="sys-01 · health répond ok (rest + commande)" >
+<summary><span class="status-icon">✅</span><span class="case-name">SYS-01 · health répond ok (REST + commande)</span><span class="case-counts">0 actions · 0 events · 0 shots</span></summary>
+</details>
+<details class="case ok" data-name="sys-02 · audit renvoie des compteurs" >
+<summary><span class="status-icon">✅</span><span class="case-name">SYS-02 · audit renvoie des compteurs</span><span class="case-counts">0 actions · 0 events · 0 shots</span></summary>
+</details>
+<details class="case ok" data-name="sys-03 · help liste les commandes" >
+<summary><span class="status-icon">✅</span><span class="case-name">SYS-03 · help liste les commandes</span><span class="case-counts">0 actions · 0 events · 0 shots</span></summary>
+</details>
+<details class="case ok" data-name="sys-04 · commande inconnue → échec" >
+<summary><span class="status-icon">✅</span><span class="case-name">SYS-04 · commande inconnue → échec</span><span class="case-counts">0 actions · 0 events · 0 shots</span></summary>
+</details>
+<details class="case ok" data-name="sys-05 · get /api/system/config (auth)" >
+<summary><span class="status-icon">✅</span><span class="case-name">SYS-05 · GET /api/system/config (auth)</span><span class="case-counts">0 actions · 0 events · 0 shots</span></summary>
+</details>
+<details class="case ok" data-name="sys-06 · doc /docs/overview servie" >
+<summary><span class="status-icon">✅</span><span class="case-name">SYS-06 · doc /docs/overview servie</span><span class="case-counts">0 actions · 0 events · 0 shots</span></summary>
+</details>
+</section>
+<section class="suite ok" id="suite-3" data-app="broccers" data-status="passed">
+<div class="suite-header">
+<span class="tier-badge t-A">A</span>
+<h2>Personnel</h2><code class="file">Personnel</code>
+<div class="suite-meta"><span>7/7 tests</span><span>0s</span></div>
+</div>
+<details class="case ok" data-name="emp-01 · créer un employé (cook/server)" >
+<summary><span class="status-icon">✅</span><span class="case-name">EMP-01 · créer un employé (cook/server)</span><span class="case-counts">0 actions · 0 events · 0 shots</span></summary>
+</details>
+<details class="case ok" data-name="emp-02 · id employé = uuid v7 (sg_core)" >
+<summary><span class="status-icon">✅</span><span class="case-name">EMP-02 · id employé = UUID v7 (sg_core)</span><span class="case-counts">0 actions · 0 events · 0 shots</span></summary>
+</details>
+<details class="case ok" data-name="emp-03 · lister les employés (&gt;=1)" >
+<summary><span class="status-icon">✅</span><span class="case-name">EMP-03 · lister les employés (&gt;=1)</span><span class="case-counts">0 actions · 0 events · 0 shots</span></summary>
+</details>
+<details class="case ok" data-name="emp-04 · récupérer un employé par id" >
+<summary><span class="status-icon">✅</span><span class="case-name">EMP-04 · récupérer un employé par id</span><span class="case-counts">0 actions · 0 events · 0 shots</span></summary>
+</details>
+<details class="case ok" data-name="emp-05 · rôle inconnu → invalid_args" >
+<summary><span class="status-icon">✅</span><span class="case-name">EMP-05 · rôle inconnu → invalid_args</span><span class="case-counts">0 actions · 0 events · 0 shots</span></summary>
+</details>
+<details class="case ok" data-name="emp-06 · modifier les rôles" >
+<summary><span class="status-icon">✅</span><span class="case-name">EMP-06 · modifier les rôles</span><span class="case-counts">0 actions · 0 events · 0 shots</span></summary>
+</details>
+<details class="case ok" data-name="emp-07 · planning hebdo" >
+<summary><span class="status-icon">✅</span><span class="case-name">EMP-07 · planning hebdo</span><span class="case-counts">0 actions · 0 events · 0 shots</span></summary>
+</details>
+</section>
+<section class="suite ok" id="suite-4" data-app="broccers" data-status="passed">
+<div class="suite-header">
+<span class="tier-badge t-A">A</span>
+<h2>Shifts</h2><code class="file">Shifts</code>
+<div class="suite-meta"><span>6/6 tests</span><span>0s</span></div>
+</div>
+<details class="case ok" data-name="shf-01 · clock-in → shift actif" >
+<summary><span class="status-icon">✅</span><span class="case-name">SHF-01 · clock-in → shift actif</span><span class="case-counts">0 actions · 0 events · 0 shots</span></summary>
+</details>
+<details class="case ok" data-name="shf-02 · shift actif pour l'employé" >
+<summary><span class="status-icon">✅</span><span class="case-name">SHF-02 · shift actif pour l'employé</span><span class="case-counts">0 actions · 0 events · 0 shots</span></summary>
+</details>
+<details class="case ok" data-name="shf-03 · segments du shift (&gt;=1)" >
+<summary><span class="status-icon">✅</span><span class="case-name">SHF-03 · segments du shift (&gt;=1)</span><span class="case-counts">0 actions · 0 events · 0 shots</span></summary>
+</details>
+<details class="case ok" data-name="shf-04 · changement de rôle en shift" >
+<summary><span class="status-icon">✅</span><span class="case-name">SHF-04 · changement de rôle en shift</span><span class="case-counts">0 actions · 0 events · 0 shots</span></summary>
+</details>
+<details class="case ok" data-name="shf-05 · clock-in sans --employee → invalid" >
+<summary><span class="status-icon">✅</span><span class="case-name">SHF-05 · clock-in sans --employee → invalid</span><span class="case-counts">0 actions · 0 events · 0 shots</span></summary>
+</details>
+<details class="case ok" data-name="shf-06 · lister les shifts" >
+<summary><span class="status-icon">✅</span><span class="case-name">SHF-06 · lister les shifts</span><span class="case-counts">0 actions · 0 events · 0 shots</span></summary>
+</details>
+</section>
+<section class="suite ok" id="suite-5" data-app="broccers" data-status="passed">
+<div class="suite-header">
+<span class="tier-badge t-A">A</span>
+<h2>Pauses</h2><code class="file">Pauses</code>
+<div class="suite-meta"><span>4/4 tests</span><span>0s</span></div>
+</div>
+<details class="case ok" data-name="brk-01 · démarrer une pause légale" >
+<summary><span class="status-icon">✅</span><span class="case-name">BRK-01 · démarrer une pause légale</span><span class="case-counts">0 actions · 0 events · 0 shots</span></summary>
+</details>
+<details class="case ok" data-name="brk-02 · pause active" >
+<summary><span class="status-icon">✅</span><span class="case-name">BRK-02 · pause active</span><span class="case-counts">0 actions · 0 events · 0 shots</span></summary>
+</details>
+<details class="case ok" data-name="brk-03 · terminer la pause" >
+<summary><span class="status-icon">✅</span><span class="case-name">BRK-03 · terminer la pause</span><span class="case-counts">0 actions · 0 events · 0 shots</span></summary>
+</details>
+<details class="case ok" data-name="brk-04 · break sans sous-commande → invalid" >
+<summary><span class="status-icon">✅</span><span class="case-name">BRK-04 · break sans sous-commande → invalid</span><span class="case-counts">0 actions · 0 events · 0 shots</span></summary>
+</details>
+</section>
+<section class="suite ok" id="suite-6" data-app="broccers" data-status="passed">
+<div class="suite-header">
+<span class="tier-badge t-A">A</span>
+<h2>Carte</h2><code class="file">Carte</code>
+<div class="suite-meta"><span>7/7 tests</span><span>0s</span></div>
+</div>
+<details class="case ok" data-name="mnu-01 · créer une carte exemple" >
+<summary><span class="status-icon">✅</span><span class="case-name">MNU-01 · créer une carte exemple</span><span class="case-counts">0 actions · 0 events · 0 shots</span></summary>
+</details>
+<details class="case ok" data-name="mnu-02 · lister les cartes" >
+<summary><span class="status-icon">✅</span><span class="case-name">MNU-02 · lister les cartes</span><span class="case-counts">0 actions · 0 events · 0 shots</span></summary>
+</details>
+<details class="case ok" data-name="mnu-03 · publier la carte (versioning)" >
+<summary><span class="status-icon">✅</span><span class="case-name">MNU-03 · publier la carte (versioning)</span><span class="case-counts">0 actions · 0 events · 0 shots</span></summary>
+</details>
+<details class="case ok" data-name="mnu-04 · carte courante" >
+<summary><span class="status-icon">✅</span><span class="case-name">MNU-04 · carte courante</span><span class="case-counts">0 actions · 0 events · 0 shots</span></summary>
+</details>
+<details class="case ok" data-name="mnu-05 · export pdf (dérivation)" >
+<summary><span class="status-icon">✅</span><span class="case-name">MNU-05 · export PDF (dérivation)</span><span class="case-counts">0 actions · 0 events · 0 shots</span></summary>
+</details>
+<details class="case ok" data-name="mnu-06 · téléchargement pdf rest (auth)" >
+<summary><span class="status-icon">✅</span><span class="case-name">MNU-06 · téléchargement PDF REST (auth)</span><span class="case-counts">0 actions · 0 events · 0 shots</span></summary>
+</details>
+<details class="case ok" data-name="mnu-07 · coût matière d'un item" >
+<summary><span class="status-icon">✅</span><span class="case-name">MNU-07 · coût matière d'un item</span><span class="case-counts">0 actions · 0 events · 0 shots</span></summary>
+</details>
+</section>
+<section class="suite ok" id="suite-7" data-app="broccers" data-status="passed">
+<div class="suite-header">
+<span class="tier-badge t-A">A</span>
+<h2>Cuisine</h2><code class="file">Cuisine</code>
+<div class="suite-meta"><span>3/5 tests</span><span>0s</span></div>
+</div>
+<details class="case ok" data-name="kit-01 · parser un ticket (ia — gracieux)" >
+<summary><span class="status-icon">✅</span><span class="case-name">KIT-01 · parser un ticket (IA — gracieux)</span><span class="case-counts">0 actions · 0 events · 0 shots</span></summary>
+</details>
+<details class="case ok" data-name="kit-02 · lister les tickets" >
+<summary><span class="status-icon">✅</span><span class="case-name">KIT-02 · lister les tickets</span><span class="case-counts">0 actions · 0 events · 0 shots</span></summary>
+</details>
+<details class="case fail" data-name="kit-03 · récupérer un ticket" open>
+<summary><span class="status-icon">❌</span><span class="case-name">KIT-03 · récupérer un ticket</span><span class="case-counts">0 actions · 0 events · 0 shots</span></summary>
+<div class="fail-reason">⚠️ aucun ticket (IA indisponible)</div>
+</details>
+<details class="case fail" data-name="kit-04 · envoyer le ticket en cuisine" open>
+<summary><span class="status-icon">❌</span><span class="case-name">KIT-04 · envoyer le ticket en cuisine</span><span class="case-counts">0 actions · 0 events · 0 shots</span></summary>
+<div class="fail-reason">⚠️ aucun ticket (IA indisponible)</div>
+</details>
+<details class="case ok" data-name="kit-05 · lister les tâches de cuisson" >
+<summary><span class="status-icon">✅</span><span class="case-name">KIT-05 · lister les tâches de cuisson</span><span class="case-counts">0 actions · 0 events · 0 shots</span></summary>
+</details>
+</section>
+<section class="suite ok" id="suite-8" data-app="broccers" data-status="passed">
+<div class="suite-header">
+<span class="tier-badge t-A">A</span>
+<h2>Courses</h2><code class="file">Courses</code>
+<div class="suite-meta"><span>7/7 tests</span><span>0s</span></div>
+</div>
+<details class="case ok" data-name="sho-01 · créer une liste de courses" >
+<summary><span class="status-icon">✅</span><span class="case-name">SHO-01 · créer une liste de courses</span><span class="case-counts">0 actions · 0 events · 0 shots</span></summary>
+</details>
+<details class="case ok" data-name="sho-02 · ajouter un article" >
+<summary><span class="status-icon">✅</span><span class="case-name">SHO-02 · ajouter un article</span><span class="case-counts">0 actions · 0 events · 0 shots</span></summary>
+</details>
+<details class="case ok" data-name="sho-03 · lister les articles" >
+<summary><span class="status-icon">✅</span><span class="case-name">SHO-03 · lister les articles</span><span class="case-counts">0 actions · 0 events · 0 shots</span></summary>
+</details>
+<details class="case ok" data-name="sho-04 · cocher un article" >
+<summary><span class="status-icon">✅</span><span class="case-name">SHO-04 · cocher un article</span><span class="case-counts">0 actions · 0 events · 0 shots</span></summary>
+</details>
+<details class="case ok" data-name="sho-05 · décocher un article" >
+<summary><span class="status-icon">✅</span><span class="case-name">SHO-05 · décocher un article</span><span class="case-counts">0 actions · 0 events · 0 shots</span></summary>
+</details>
+<details class="case ok" data-name="sho-06 · créer un fournisseur" >
+<summary><span class="status-icon">✅</span><span class="case-name">SHO-06 · créer un fournisseur</span><span class="case-counts">0 actions · 0 events · 0 shots</span></summary>
+</details>
+<details class="case ok" data-name="sho-07 · lister les fournisseurs" >
+<summary><span class="status-icon">✅</span><span class="case-name">SHO-07 · lister les fournisseurs</span><span class="case-counts">0 actions · 0 events · 0 shots</span></summary>
+</details>
+</section>
+<section class="suite ok" id="suite-9" data-app="broccers" data-status="passed">
+<div class="suite-header">
+<span class="tier-badge t-A">A</span>
+<h2>Économie</h2><code class="file">Économie</code>
+<div class="suite-meta"><span>5/5 tests</span><span>0s</span></div>
+</div>
+<details class="case ok" data-name="eco-01 · définir un taux horaire" >
+<summary><span class="status-icon">✅</span><span class="case-name">ECO-01 · définir un taux horaire</span><span class="case-counts">0 actions · 0 events · 0 shots</span></summary>
+</details>
+<details class="case ok" data-name="eco-02 · lister les taux" >
+<summary><span class="status-icon">✅</span><span class="case-name">ECO-02 · lister les taux</span><span class="case-counts">0 actions · 0 events · 0 shots</span></summary>
+</details>
+<details class="case ok" data-name="eco-03 · enregistrer une conso staff" >
+<summary><span class="status-icon">✅</span><span class="case-name">ECO-03 · enregistrer une conso staff</span><span class="case-counts">0 actions · 0 events · 0 shots</span></summary>
+</details>
+<details class="case ok" data-name="eco-04 · coût d'un shift" >
+<summary><span class="status-icon">✅</span><span class="case-name">ECO-04 · coût d'un shift</span><span class="case-counts">0 actions · 0 events · 0 shots</span></summary>
+</details>
+<details class="case ok" data-name="eco-05 · pourboire sur un shift" >
+<summary><span class="status-icon">✅</span><span class="case-name">ECO-05 · pourboire sur un shift</span><span class="case-counts">0 actions · 0 events · 0 shots</span></summary>
+</details>
+</section>
+<section class="suite ok" id="suite-10" data-app="broccers" data-status="passed">
+<div class="suite-header">
+<span class="tier-badge t-A">A</span>
+<h2>IA</h2><code class="file">IA</code>
+<div class="suite-meta"><span>4/5 tests</span><span>0s</span></div>
+</div>
+<details class="case ok" data-name="ia-01 · question ia gérée gracieusement" >
+<summary><span class="status-icon">✅</span><span class="case-name">IA-01 · question IA gérée gracieusement</span><span class="case-counts">0 actions · 0 events · 0 shots</span></summary>
+</details>
+<details class="case ok" data-name="ia-02 · briefing géré gracieusement" >
+<summary><span class="status-icon">✅</span><span class="case-name">IA-02 · briefing géré gracieusement</span><span class="case-counts">0 actions · 0 events · 0 shots</span></summary>
+</details>
+<details class="case ok" data-name="ia-03 · onboarding generate (ia — gracieux)" >
+<summary><span class="status-icon">✅</span><span class="case-name">IA-03 · onboarding generate (IA — gracieux)</span><span class="case-counts">0 actions · 0 events · 0 shots</span></summary>
+</details>
+<details class="case ok" data-name="ia-04 · onboarding list" >
+<summary><span class="status-icon">✅</span><span class="case-name">IA-04 · onboarding list</span><span class="case-counts">0 actions · 0 events · 0 shots</span></summary>
+</details>
+<details class="case fail" data-name="ia-05 · onboarding check" open>
+<summary><span class="status-icon">❌</span><span class="case-name">IA-05 · onboarding check</span><span class="case-counts">0 actions · 0 events · 0 shots</span></summary>
+<div class="fail-reason">⚠️ aucune checklist (IA indisponible)</div>
+</details>
+</section>
+<section class="suite ok" id="suite-11" data-app="broccers" data-status="passed">
+<div class="suite-header">
+<span class="tier-badge t-A">A</span>
+<h2>Journal</h2><code class="file">Journal</code>
+<div class="suite-meta"><span>4/4 tests</span><span>0s</span></div>
+</div>
+<details class="case ok" data-name="jrn-01 · événements enregistrés (&gt;=1)" >
+<summary><span class="status-icon">✅</span><span class="case-name">JRN-01 · événements enregistrés (&gt;=1)</span><span class="case-counts">0 actions · 0 events · 0 shots</span></summary>
+</details>
+<details class="case ok" data-name="jrn-02 · actor/action présents" >
+<summary><span class="status-icon">✅</span><span class="case-name">JRN-02 · actor/action présents</span><span class="case-counts">0 actions · 0 events · 0 shots</span></summary>
+</details>
+<details class="case ok" data-name="jrn-03 · id d'événement = uuid v7 triable" >
+<summary><span class="status-icon">✅</span><span class="case-name">JRN-03 · id d'événement = UUID v7 triable</span><span class="case-counts">0 actions · 0 events · 0 shots</span></summary>
+</details>
+<details class="case ok" data-name="jrn-04 · filtre par action" >
+<summary><span class="status-icon">✅</span><span class="case-name">JRN-04 · filtre par action</span><span class="case-counts">0 actions · 0 events · 0 shots</span></summary>
+</details>
+</section>
+<section class="suite ok" id="suite-12" data-app="broccers" data-status="passed">
+<div class="suite-header">
+<span class="tier-badge t-A">A</span>
+<h2>Intégration SG</h2><code class="file">Intégration SG</code>
+<div class="suite-meta"><span>3/3 tests</span><span>0s</span></div>
+</div>
+<details class="case ok" data-name="sg-01 · ids shift en uuid v7" >
+<summary><span class="status-icon">✅</span><span class="case-name">SG-01 · IDs shift en UUID v7</span><span class="case-counts">0 actions · 0 events · 0 shots</span></summary>
+</details>
+<details class="case ok" data-name="sg-02 · result success = {type,result}" >
+<summary><span class="status-icon">✅</span><span class="case-name">SG-02 · Result success = {type,result}</span><span class="case-counts">0 actions · 0 events · 0 shots</span></summary>
+</details>
+<details class="case ok" data-name="sg-03 · échec = {type,message}" >
+<summary><span class="status-icon">✅</span><span class="case-name">SG-03 · échec = {type,message}</span><span class="case-counts">0 actions · 0 events · 0 shots</span></summary>
+</details>
+</section>
+<section class="suite ok" id="suite-13" data-app="broccers" data-status="passed">
+<div class="suite-header">
+<span class="tier-badge t-A">A</span>
+<h2>REST</h2><code class="file">REST</code>
+<div class="suite-meta"><span>6/6 tests</span><span>0s</span></div>
+</div>
+<details class="case ok" data-name="rst-01 · get /api/employees" >
+<summary><span class="status-icon">✅</span><span class="case-name">RST-01 · GET /api/employees</span><span class="case-counts">0 actions · 0 events · 0 shots</span></summary>
+</details>
+<details class="case ok" data-name="rst-02 · get /api/events" >
+<summary><span class="status-icon">✅</span><span class="case-name">RST-02 · GET /api/events</span><span class="case-counts">0 actions · 0 events · 0 shots</span></summary>
+</details>
+<details class="case ok" data-name="rst-03 · get /api/menu/cards" >
+<summary><span class="status-icon">✅</span><span class="case-name">RST-03 · GET /api/menu/cards</span><span class="case-counts">0 actions · 0 events · 0 shots</span></summary>
+</details>
+<details class="case ok" data-name="rst-04 · get /api/settings" >
+<summary><span class="status-icon">✅</span><span class="case-name">RST-04 · GET /api/settings</span><span class="case-counts">0 actions · 0 events · 0 shots</span></summary>
+</details>
+<details class="case ok" data-name="rst-05 · get /api/shopping/lists" >
+<summary><span class="status-icon">✅</span><span class="case-name">RST-05 · GET /api/shopping/lists</span><span class="case-counts">0 actions · 0 events · 0 shots</span></summary>
+</details>
+<details class="case ok" data-name="rst-06 · get /api/system/db-info" >
+<summary><span class="status-icon">✅</span><span class="case-name">RST-06 · GET /api/system/db-info</span><span class="case-counts">0 actions · 0 events · 0 shots</span></summary>
+</details>
+</section>
+<section class="suite ok" id="suite-14" data-app="broccers" data-status="passed">
+<div class="suite-header">
+<span class="tier-badge t-A">A</span>
+<h2>Conformité</h2><code class="file">Conformité</code>
+<div class="suite-meta"><span>1/1 tests</span><span>0s</span></div>
+</div>
+<details class="case ok" data-name="cov-01 · toute commande du registre est exercée" >
+<summary><span class="status-icon">✅</span><span class="case-name">COV-01 · toute commande du registre est exercée</span><span class="case-counts">0 actions · 0 events · 0 shots</span></summary>
+</details>
+</section>
+</main></div>
+<div id="modal" class="modal" onclick="this.classList.remove('open')">
+  <img id="modalImg" />
+</div>
+<script>const $ = (q, c = document) => c.querySelector(q);
+const $$ = (q, c = document) => [...c.querySelectorAll(q)];
+function zoomShot(img) {
+  $('#modalImg').src = img.src;
+  $('#modal').classList.add('open');
+}
+const filters = { status: 'all', app: 'all', search: '' };
+$$('.filter-group').forEach(g => {
+  const key = g.dataset.filter;
+  g.addEventListener('click', e => {
+    const btn = e.target.closest('.filter-btn');
+    if (!btn) return;
+    g.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    filters[key] = btn.dataset.value;
+    apply();
+  });
+});
+$('#searchBox').addEventListener('input', e => { filters.search = e.target.value.toLowerCase(); apply(); });
+function apply() {
+  $$('.suite').forEach(s => {
+    const sOk = filters.status === 'all'
+      || (filters.status === 'passed' && s.dataset.status === 'passed')
+      || (filters.status === 'failed' && s.dataset.status === 'failed');
+    const aOk = filters.app === 'all' || s.dataset.app === filters.app;
+    if (!(sOk && aOk)) s.dataset.hidden = '1'; else delete s.dataset.hidden;
+  });
+  $$('.suite-link').forEach(l => {
+    const sOk = filters.status === 'all'
+      || (filters.status === 'passed' && l.dataset.status === 'passed')
+      || (filters.status === 'failed' && l.dataset.status === 'failed');
+    const aOk = filters.app === 'all' || l.dataset.app === filters.app;
+    if (!(sOk && aOk)) l.dataset.hidden = '1'; else delete l.dataset.hidden;
+  });
+  if (filters.search) {
+    $$('.case').forEach(c => {
+      if (!c.dataset.name.includes(filters.search)) c.dataset.hidden = '1';
+      else delete c.dataset.hidden;
+    });
+  } else {
+    $$('.case').forEach(c => delete c.dataset.hidden);
+  }
+}
+</script>
+
+</body></html>

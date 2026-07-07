@@ -2,7 +2,6 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:br_core/br_core.dart';
-import 'package:uuid/uuid.dart';
 
 import '../config.dart';
 
@@ -37,7 +36,7 @@ class BrCommandRegistry {
   final SendTicketToKitchenUseCase _sendTicketToKitchen;
   final StartCookingTaskUseCase _startCookingTask;
   final CompleteCookingTaskUseCase _completeCookingTask;
-  final Uuid _uuid;
+  final SgIdPort _ids;
   final DateTime Function() _now;
 
   BrCommandRegistry({
@@ -69,7 +68,7 @@ class BrCommandRegistry {
     required SendTicketToKitchenUseCase sendTicketToKitchen,
     required StartCookingTaskUseCase startCookingTask,
     required CompleteCookingTaskUseCase completeCookingTask,
-    required Uuid uuid,
+    required SgIdPort ids,
     required DateTime Function() now,
   })  : _config = config,
         _repo = repository,
@@ -99,7 +98,7 @@ class BrCommandRegistry {
         _sendTicketToKitchen = sendTicketToKitchen,
         _startCookingTask = startCookingTask,
         _completeCookingTask = completeCookingTask,
-        _uuid = uuid,
+        _ids = ids,
         _now = now;
 
   Future<Map<String, dynamic>> dispatch(String cmd) async {
@@ -202,7 +201,7 @@ class BrCommandRegistry {
           defaultRole = roles.first;
         }
         final emp = SgEmployee(
-          id: 'emp-${_uuid.v4()}',
+          id: 'emp-${_ids.next()}',
           name: name,
           roles: roles,
           defaultRole: defaultRole,
@@ -498,17 +497,17 @@ class BrCommandRegistry {
 
   Future<Map<String, dynamic>> _createSampleMenu(String name) async {
     final now = _now();
-    final cardId = 'card-${_uuid.v4()}';
-    final c1 = SgMenuCategory(id: 'cat-${_uuid.v4()}', cardId: cardId, name: 'Entrées', sortOrder: 0);
-    final c2 = SgMenuCategory(id: 'cat-${_uuid.v4()}', cardId: cardId, name: 'Plats', sortOrder: 1);
-    final c3 = SgMenuCategory(id: 'cat-${_uuid.v4()}', cardId: cardId, name: 'Desserts', sortOrder: 2);
+    final cardId = 'card-${_ids.next()}';
+    final c1 = SgMenuCategory(id: 'cat-${_ids.next()}', cardId: cardId, name: 'Entrées', sortOrder: 0);
+    final c2 = SgMenuCategory(id: 'cat-${_ids.next()}', cardId: cardId, name: 'Plats', sortOrder: 1);
+    final c3 = SgMenuCategory(id: 'cat-${_ids.next()}', cardId: cardId, name: 'Desserts', sortOrder: 2);
     final items = [
-      SgMenuItem(id: 'i-${_uuid.v4()}', cardId: cardId, categoryId: c1.id, name: 'Œuf mayo', description: 'Comme à la maison', priceCents: 600, available: true, allergens: {SgAllergen.eggs, SgAllergen.mustard}, sortOrder: 0),
-      SgMenuItem(id: 'i-${_uuid.v4()}', cardId: cardId, categoryId: c1.id, name: 'Soupe à l\'oignon gratinée', description: 'Bouillon maison, croûtons, comté affiné', priceCents: 950, available: true, allergens: {SgAllergen.gluten, SgAllergen.dairy}, sortOrder: 1),
-      SgMenuItem(id: 'i-${_uuid.v4()}', cardId: cardId, categoryId: c2.id, name: 'Tartare de bœuf', description: 'Bœuf coupé au couteau, condiments, frites', priceCents: 1800, available: true, allergens: {SgAllergen.mustard, SgAllergen.eggs}, sortOrder: 0),
-      SgMenuItem(id: 'i-${_uuid.v4()}', cardId: cardId, categoryId: c2.id, name: 'Magret de canard', description: 'Sauce vierge au piment d\'Espelette, gratin dauphinois', priceCents: 2200, available: true, allergens: {SgAllergen.dairy}, sortOrder: 1),
-      SgMenuItem(id: 'i-${_uuid.v4()}', cardId: cardId, categoryId: c2.id, name: 'Cabillaud rôti', description: 'Légumes de saison glacés', priceCents: 2400, available: true, allergens: {SgAllergen.fish}, sortOrder: 2),
-      SgMenuItem(id: 'i-${_uuid.v4()}', cardId: cardId, categoryId: c3.id, name: 'Crumble pommes Golden', description: 'Crème pâtissière maison, sablé breton', priceCents: 850, available: true, allergens: {SgAllergen.gluten, SgAllergen.dairy, SgAllergen.eggs}, sortOrder: 0),
+      SgMenuItem(id: 'i-${_ids.next()}', cardId: cardId, categoryId: c1.id, name: 'Œuf mayo', description: 'Comme à la maison', priceCents: 600, available: true, allergens: {SgAllergen.eggs, SgAllergen.mustard}, sortOrder: 0),
+      SgMenuItem(id: 'i-${_ids.next()}', cardId: cardId, categoryId: c1.id, name: 'Soupe à l\'oignon gratinée', description: 'Bouillon maison, croûtons, comté affiné', priceCents: 950, available: true, allergens: {SgAllergen.gluten, SgAllergen.dairy}, sortOrder: 1),
+      SgMenuItem(id: 'i-${_ids.next()}', cardId: cardId, categoryId: c2.id, name: 'Tartare de bœuf', description: 'Bœuf coupé au couteau, condiments, frites', priceCents: 1800, available: true, allergens: {SgAllergen.mustard, SgAllergen.eggs}, sortOrder: 0),
+      SgMenuItem(id: 'i-${_ids.next()}', cardId: cardId, categoryId: c2.id, name: 'Magret de canard', description: 'Sauce vierge au piment d\'Espelette, gratin dauphinois', priceCents: 2200, available: true, allergens: {SgAllergen.dairy}, sortOrder: 1),
+      SgMenuItem(id: 'i-${_ids.next()}', cardId: cardId, categoryId: c2.id, name: 'Cabillaud rôti', description: 'Légumes de saison glacés', priceCents: 2400, available: true, allergens: {SgAllergen.fish}, sortOrder: 2),
+      SgMenuItem(id: 'i-${_ids.next()}', cardId: cardId, categoryId: c3.id, name: 'Crumble pommes Golden', description: 'Crème pâtissière maison, sablé breton', priceCents: 850, available: true, allergens: {SgAllergen.gluten, SgAllergen.dairy, SgAllergen.eggs}, sortOrder: 0),
     ];
     final card = SgMenuCard(
       id: cardId,
@@ -540,7 +539,7 @@ class BrCommandRegistry {
       case 'create-list':
         final name = _opt(rest, '--name') ?? 'Courses ${_friendlyDate(_now())}';
         final list = SgShoppingList.open(
-          id: 'sl-${_uuid.v4()}',
+          id: 'sl-${_ids.next()}',
           name: name,
           createdAt: _now(),
         );
@@ -804,11 +803,11 @@ class BrCommandRegistry {
   }
 
   Future<Map<String, dynamic>> _createSampleRecipe(String menuItemId) async {
-    final recipeId = 'r-${_uuid.v4()}';
+    final recipeId = 'r-${_ids.next()}';
     final now = _now();
     final steps = <SgRecipeStep>[
       SgRecipeStep(
-        id: 'rs-${_uuid.v4()}',
+        id: 'rs-${_ids.next()}',
         recipeId: recipeId,
         sortOrder: 0,
         type: SgRecipeStepType.prep,
@@ -816,7 +815,7 @@ class BrCommandRegistry {
         expectedDuration: const Duration(minutes: 3),
       ),
       SgRecipeStep(
-        id: 'rs-${_uuid.v4()}',
+        id: 'rs-${_ids.next()}',
         recipeId: recipeId,
         sortOrder: 1,
         type: SgRecipeStepType.cooking,
@@ -825,7 +824,7 @@ class BrCommandRegistry {
         instructions: 'Surveiller le timer — viser saignant par défaut',
       ),
       SgRecipeStep(
-        id: 'rs-${_uuid.v4()}',
+        id: 'rs-${_ids.next()}',
         recipeId: recipeId,
         sortOrder: 2,
         type: SgRecipeStepType.plating,
@@ -1032,7 +1031,7 @@ class BrCommandRegistry {
         final name = _opt(rest, '--name');
         if (name == null) return _invalid('supplier create --name "..."');
         final s = SgSupplier(
-          id: 'sup-${_uuid.v4()}',
+          id: 'sup-${_ids.next()}',
           name: name,
           contact: _opt(rest, '--contact'),
         );

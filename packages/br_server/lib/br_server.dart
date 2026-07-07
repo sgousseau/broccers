@@ -2,6 +2,7 @@
 library br_server;
 
 export 'src/config.dart';
+export 'src/sqlite_open.dart';
 export 'src/storage/sqlite_broc_repository.dart';
 export 'src/auth/pin_auth_service.dart';
 export 'src/adapters/pdf_dart_menu_renderer.dart';

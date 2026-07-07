@@ -1,5 +1,24 @@
 # Changelog — br_core
 
+## [Unreleased] — 2026-07-07 — Migration SG frameworks
+### Changed
+- **`Result<T,E>` vient désormais de `sg_core`** (pure-Dart) au lieu de la copie
+  inline. `src/result.dart` ré-exporte `Result/Success/Failure` + ajoute l'alias
+  de compat `errorOrNull` (= `failureOrNull`). Type partagé avec `sg_ui`.
+- **`SgFailure` (base) étend `sg_core.SgFailure`** tout en conservant `cause`.
+  Toutes les sous-classes `Sg*Failure`/`SgBroc*Failure` inchangées côté appelants.
+- **Horloge : `SgClockPort`/`SgSystemClock`/`SgFixedClock` viennent de `sg_core`**.
+  `SystemClockPort` conservé en alias de compat. `SgFixedClock` disponible pour
+  des tests à temps déterministe (convention SG : une seule source du temps).
+- **Journal : `SgEventJournalEntry` + `SgEventJournalPort` + `InMemorySgEventJournal`
+  viennent de `sg_event_journal`** (le concept promu depuis broccers). Les actions
+  métier restent locales dans `SgEventActions`.
+### Added
+- Ports `sg_core` disponibles : `SgIdPort`/`SgUuidV7` (UUID v7 triable) — destinés
+  à remplacer les `uuid.v4()` non ordonnés côté serveur.
+- `SgBrocRateLimitFailure` — distingue le rate-limit d'auth (→ HTTP 429) d'un
+  simple échec d'auth (→ 401). Surfacé par le cahier de test E2E.
+
 ## [0.6.0] — 2026-06-01 — Phase F
 ### Added — Pilotage économique
 - `SgSetting` + `SgSettingDefinition` + `SgSettingCategory` + `SgBrocSettingsRegistry` — paramètres globaux versionnés (seuils marges évolutifs, pauses légales, charges, vocal).

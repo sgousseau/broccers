@@ -1,12 +1,19 @@
-// MIGRATE LATER : remplacer par sg_core/SgFailure dès qu'il est pure-Dart.
+// br_core — Failures. La base étend désormais `sg_core.SgFailure` (pure-Dart),
+// tout en conservant le paramètre `cause` historique de br_core. Ainsi
+// `Result<T, SgFailure>` (br) satisfait la contrainte `E extends SgFailure` de
+// sg_core, et toutes les sous-classes Sg*Failure/SgBroc*Failure restent inchangées.
 
 import 'package:meta/meta.dart';
+import 'package:sg_core/sg_core.dart' as sg;
 
+/// Base des échecs Broccers — sous-type de [sg.SgFailure].
+///
+/// Conserve `cause` (objet source de l'erreur) en plus des champs sg_core
+/// (`code`, `stackTrace`, `metadata`). Reste `Sg`-préfixée (règle SG br_core).
 @immutable
-sealed class SgFailure {
-  final String message;
+abstract class SgFailure extends sg.SgFailure {
   final Object? cause;
-  const SgFailure(this.message, {this.cause});
+  const SgFailure(super.message, {this.cause});
 
   @override
   String toString() =>
@@ -86,4 +93,10 @@ final class SgBrocHourlyRateFailure extends SgBrocFailure {
 
 final class SgBrocConsumptionFailure extends SgBrocFailure {
   const SgBrocConsumptionFailure(super.message, {super.cause});
+}
+
+/// Trop de tentatives (rate-limit). Distinct de l'échec d'auth simple pour
+/// exposer un HTTP 429 (Too Many Requests) plutôt qu'un 401.
+final class SgBrocRateLimitFailure extends SgBrocFailure {
+  const SgBrocRateLimitFailure(super.message, {super.cause});
 }

@@ -51,7 +51,7 @@ class PinAuthService {
     );
     final attempts = rs.first['n'] as int;
     if (attempts >= _maxAttempts) {
-      return Failure(SgBrocAuthFailure(
+      return Failure(SgBrocRateLimitFailure(
         'Too many attempts from $clientIp — try again in ${_cooldown.inMinutes} min',
       ));
     }

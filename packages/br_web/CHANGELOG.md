@@ -1,5 +1,19 @@
 # Changelog — br_web
 
+## [0.8.0] — 2026-07-07 — Intégration sg_ui
+### Changed
+- **sg_ui / sg_responsive / flutter_riverpod câblés** dans br_web (les blocages
+  historiques sont levés : `sg_core` est pure-Dart et les membres du workspace
+  `sg-packages` sont consommables via git dep + override symlink).
+- **Racine de l'app sur Riverpod** : `ProviderScope` + `SgProviderLogger`
+  (observability sg_ui des providers).
+- **`SgToast` délègue au vrai `sg_ui.SgToast`** (toast overlay stylé) ; l'API
+  publique du wrapper (`kind`) est conservée — aucun changement de call site.
+### Notes
+- Le shim `br_sg.dart` (widgets brandés Material) reste en place ; la conversion
+  écran par écran des primitives Material → widgets sg_ui et le passage des
+  écrans à `Result`/`SgAsyncResultBuilder` sont la suite planifiée.
+
 ## [0.6.0] — 2026-06-01 — Phase F
 ### Added
 - 3 nouveaux onglets dans la NavigationBar : 🗑️ Pertes, 📱 Tables, ⚙️ Paramètres (manager-only).

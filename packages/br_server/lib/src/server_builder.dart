@@ -4,7 +4,6 @@ import 'package:br_core/br_core.dart';
 import 'package:logging/logging.dart';
 import 'package:shelf/shelf.dart';
 import 'package:shelf/shelf_io.dart' as shelf_io;
-import 'package:uuid/uuid.dart';
 
 import 'adapters/claude_cli_question.dart';
 import 'adapters/claude_voice_parser.dart';
@@ -16,16 +15,23 @@ import 'handlers/command_handler.dart';
 import 'storage/sqlite_broc_repository.dart';
 
 class BrServerBuilder {
-  static Future<HttpServer> start(BrServerConfig config) async {
+  /// Démarre le serveur. Les secrets viennent de l'environnement par défaut ;
+  /// [pinBcryptHash] / [jwtSecret] permettent de les injecter (tests in-process,
+  /// embedding) sans dépendre de variables d'environnement.
+  static Future<HttpServer> start(
+    BrServerConfig config, {
+    String? pinBcryptHash,
+    String? jwtSecret,
+  }) async {
     final log = Logger('br_server');
 
     config.ensureDirectories();
 
     final repo = SqliteBrocRepository.open(dbPath: config.dbPath);
 
-    final pinHash = Platform.environment[config.pinHashEnvName] ?? '';
-    final jwtSecret = Platform.environment[config.jwtSecretEnvName] ?? '';
-    if (jwtSecret.isEmpty) {
+    final pinHash = pinBcryptHash ?? Platform.environment[config.pinHashEnvName] ?? '';
+    final resolvedJwt = jwtSecret ?? Platform.environment[config.jwtSecretEnvName] ?? '';
+    if (resolvedJwt.isEmpty) {
       log.warning('${config.jwtSecretEnvName} empty — ephemeral JWT secret (won\'t survive restart)');
     }
     if (pinHash.isEmpty) {
@@ -35,7 +41,7 @@ class BrServerBuilder {
     final auth = PinAuthService(
       db: repo.db,
       pinBcryptHash: pinHash,
-      jwtSecret: jwtSecret.isEmpty ? PinAuthService.generateJwtSecret() : jwtSecret,
+      jwtSecret: resolvedJwt.isEmpty ? PinAuthService.generateJwtSecret() : resolvedJwt,
     );
 
     final pdf = const PdfDartMenuRenderer();
@@ -45,10 +51,12 @@ class BrServerBuilder {
       whisperUrl: Platform.environment['BR_WHISPER_URL'],
     );
 
-    final uuid = const Uuid();
     final clock = const SystemClockPort();
+    // IDs UUID v7 (sg_core) — triables par timestamp, adaptés aux clés
+    // d'événements et à la pagination du journal.
+    final ids = SgUuidV7(clock: clock);
     DateTime now() => clock.now();
-    String genId() => uuid.v4();
+    String genId() => ids.next();
 
     final clockIn = ClockInUseCase(
       repository: repo,
@@ -228,7 +236,7 @@ class BrServerBuilder {
       sendTicketToKitchen: sendTicketToKitchen,
       startCookingTask: startCookingTask,
       completeCookingTask: completeCookingTask,
-      uuid: uuid,
+      ids: ids,
       now: now,
     );
 

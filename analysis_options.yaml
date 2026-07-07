@@ -1,0 +1,9 @@
+analyzer:
+  exclude:
+    # Symlink vers le repo framework SG (analysé dans son propre repo) et
+    # vendoring de build Docker — hors périmètre d'analyse de Broccers.
+    - sg-packages/**
+    - .sgvendor/**
+    - dist/**
+    - "**/*.g.dart"
+    - "**/*.freezed.dart"

@@ -4,6 +4,9 @@ import 'package:br_server/br_server.dart';
 import 'package:logging/logging.dart';
 
 Future<void> main(List<String> args) async {
+  // SQLite robuste (Linux slim / dev sans paquet -dev) — avant toute ouverture DB.
+  applySqliteLinuxFallback();
+
   Logger.root.level = Level.INFO;
   Logger.root.onRecord.listen((rec) {
     final ts = rec.time.toIso8601String();

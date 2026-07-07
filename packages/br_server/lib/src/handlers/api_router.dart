@@ -109,6 +109,9 @@ class BrApiRouter {
     r.get('/overview', _serveDocsOverview);
     r.get('/docs/test-report', _serveDocsTestReport);
     r.get('/docs/test-report.html', _serveDocsTestReport);
+    r.get('/docs/cahier', _serveDocsCahier);
+    r.get('/docs/cahier-de-test', _serveDocsCahier);
+    r.get('/docs/cahier-de-test.html', _serveDocsCahier);
     r.get('/docs/test-assets/<filename|.*>', _serveTestAsset);
     r.get('/', _serveDocsIndex);
 
@@ -1020,6 +1023,7 @@ class BrApiRouter {
   Future<Response> _serveDocsFeatures(Request req) => _serveDocFile('docs/features.html');
   Future<Response> _serveDocsOverview(Request req) => _serveDocFile('docs/overview.html');
   Future<Response> _serveDocsTestReport(Request req) => _serveDocFile('docs/test-report.html');
+  Future<Response> _serveDocsCahier(Request req) => _serveDocFile('docs/cahier-de-test.html');
 
   Future<Response> _serveTestAsset(Request req, String filename) async {
     // Securize : pas de traversée de chemin
@@ -1793,6 +1797,7 @@ Règles :
   Response _failureResponse(SgFailure e) {
     final status = switch (e) {
       SgValidationFailure() => 400,
+      SgBrocRateLimitFailure() => 429,
       SgBrocAuthFailure() => 401,
       SgPermissionFailure() => 403,
       SgNotFoundFailure() => 404,

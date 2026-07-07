@@ -52,9 +52,17 @@ class BrApiClient {
     try {
       final resp = await _http.post(
         _base.resolve('/api/command'),
-        headers: const {'content-type': 'application/json'},
+        headers: {
+          'content-type': 'application/json',
+          if (isAuthenticated) 'authorization': 'Bearer $_jwt',
+        },
         body: jsonEncode({'cmd': cmd}),
       );
+      if (resp.statusCode == 401) {
+        return const Failure(
+          SgBrocAuthFailure('non authentifié — lance `br auth <pin>`'),
+        );
+      }
       return Success(jsonDecode(resp.body) as Map<String, dynamic>);
     } catch (e) {
       return Failure(SgNetworkFailure('command failed', cause: e));

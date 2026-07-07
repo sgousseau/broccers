@@ -17,6 +17,7 @@
 // `package:sg_ui/sg_ui.dart` (signatures identiques garanties).
 
 import 'package:flutter/material.dart';
+import 'package:sg_ui/sg_ui.dart' as sgui;
 
 import '../main.dart' show BrocBrand;
 
@@ -567,18 +568,16 @@ class SgDialog extends StatelessWidget {
 // SgToast — Notification rapide
 // ============================================================================
 class SgToast {
+  /// Délègue au vrai `sg_ui.SgToast` (overlay stylé). API publique conservée
+  /// (paramètre `kind`) pour les call sites existants.
   static void show(BuildContext context, String message, {SgCalloutKind kind = SgCalloutKind.info, Duration duration = const Duration(seconds: 3)}) {
-    final color = switch (kind) {
-      SgCalloutKind.info => null,
-      SgCalloutKind.success => Colors.green.shade800,
-      SgCalloutKind.warning => Colors.orange.shade800,
-      SgCalloutKind.error => Colors.red.shade900,
+    final type = switch (kind) {
+      SgCalloutKind.info => sgui.SgToastType.info,
+      SgCalloutKind.success => sgui.SgToastType.success,
+      SgCalloutKind.warning => sgui.SgToastType.warning,
+      SgCalloutKind.error => sgui.SgToastType.error,
     };
-    ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-      content: Text(message),
-      backgroundColor: color,
-      duration: duration,
-    ));
+    sgui.SgToast.show(context, message, type: type, duration: duration);
   }
 
   static void info(BuildContext c, String m) => show(c, m);

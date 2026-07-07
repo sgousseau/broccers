@@ -1,0 +1,15 @@
+name: broccers
+description: Broccers — workspace de build Docker (backend + outils CLI/TUI, sans br_web Flutter).
+publish_to: none
+
+environment:
+  sdk: ">=3.8.0 <4.0.0"
+
+# Workspace RESTREINT pour l'image Docker : uniquement les packages pure-Dart
+# (br_core / br_server / br_cli). br_web (Flutter) est buildé à part sur l'hôte
+# (`flutter build web` → dist/web) puis servi par nginx — donc exclu ici, ce qui
+# permet d'utiliser l'image `dart:stable` (légère, sans SDK Flutter).
+workspace:
+  - packages/br_core
+  - packages/br_server
+  - packages/br_cli

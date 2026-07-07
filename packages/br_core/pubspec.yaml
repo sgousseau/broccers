@@ -10,6 +10,28 @@ environment:
 
 dependencies:
   meta: ^1.16.0
+  # SG framework (pure-Dart) — git dep déclarée, redirigée vers le symlink
+  # local via pubspec_overrides.yaml (racine) pour le dev.
+  sg_core:
+    git:
+      url: git@github-perso:sgousseau/sg-packages.git
+      ref: main
+      path: packages/sg_core
+  sg_rbac:
+    git:
+      url: git@github-perso:sgousseau/sg-packages.git
+      ref: main
+      path: packages/sg_rbac
+  sg_event_journal:
+    git:
+      url: git@github-perso:sgousseau/sg-packages.git
+      ref: main
+      path: packages/sg_event_journal
+  sg_derivation:
+    git:
+      url: git@github-perso:sgousseau/sg-packages.git
+      ref: main
+      path: packages/sg_derivation
 
 dev_dependencies:
   test: ^1.25.0

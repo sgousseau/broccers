@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites name="cahier-1783416328326" tests="70" failures="0" skipped="3" time="1">
+  <testsuite name="Auth/RBAC" tests="4" failures="0" time="0.000">
+    <testcase name="AUTH-01 · PIN valide → JWT" classname="Auth/RBAC"/>
+    <testcase name="AUTH-02 · endpoint protégé sans token → 401" classname="Auth/RBAC"/>
+    <testcase name="AUTH-03 · PIN invalide → refus" classname="Auth/RBAC"/>
+    <testcase name="AUTH-04 · rate-limit après essais répétés (429)" classname="Auth/RBAC"/>
+  </testsuite>
+  <testsuite name="Système" tests="6" failures="0" time="0.000">
+    <testcase name="SYS-01 · health répond ok (REST + commande)" classname="Système"/>
+    <testcase name="SYS-02 · audit renvoie des compteurs" classname="Système"/>
+    <testcase name="SYS-03 · help liste les commandes" classname="Système"/>
+    <testcase name="SYS-04 · commande inconnue → échec" classname="Système"/>
+    <testcase name="SYS-05 · GET /api/system/config (auth)" classname="Système"/>
+    <testcase name="SYS-06 · doc /docs/overview servie" classname="Système"/>
+  </testsuite>
+  <testsuite name="Personnel" tests="7" failures="0" time="0.000">
+    <testcase name="EMP-01 · créer un employé (cook/server)" classname="Personnel"/>
+    <testcase name="EMP-02 · id employé = UUID v7 (sg_core)" classname="Personnel"/>
+    <testcase name="EMP-03 · lister les employés (&gt;=1)" classname="Personnel"/>
+    <testcase name="EMP-04 · récupérer un employé par id" classname="Personnel"/>
+    <testcase name="EMP-05 · rôle inconnu → invalid_args" classname="Personnel"/>
+    <testcase name="EMP-06 · modifier les rôles" classname="Personnel"/>
+    <testcase name="EMP-07 · planning hebdo" classname="Personnel"/>
+  </testsuite>
+  <testsuite name="Shifts" tests="6" failures="0" time="0.000">
+    <testcase name="SHF-01 · clock-in → shift actif" classname="Shifts"/>
+    <testcase name="SHF-02 · shift actif pour l&apos;employé" classname="Shifts"/>
+    <testcase name="SHF-03 · segments du shift (&gt;=1)" classname="Shifts"/>
+    <testcase name="SHF-04 · changement de rôle en shift" classname="Shifts"/>
+    <testcase name="SHF-05 · clock-in sans --employee → invalid" classname="Shifts"/>
+    <testcase name="SHF-06 · lister les shifts" classname="Shifts"/>
+  </testsuite>
+  <testsuite name="Pauses" tests="4" failures="0" time="0.000">
+    <testcase name="BRK-01 · démarrer une pause légale" classname="Pauses"/>
+    <testcase name="BRK-02 · pause active" classname="Pauses"/>
+    <testcase name="BRK-03 · terminer la pause" classname="Pauses"/>
+    <testcase name="BRK-04 · break sans sous-commande → invalid" classname="Pauses"/>
+  </testsuite>
+  <testsuite name="Carte" tests="7" failures="0" time="0.000">
+    <testcase name="MNU-01 · créer une carte exemple" classname="Carte"/>
+    <testcase name="MNU-02 · lister les cartes" classname="Carte"/>
+    <testcase name="MNU-03 · publier la carte (versioning)" classname="Carte"/>
+    <testcase name="MNU-04 · carte courante" classname="Carte"/>
+    <testcase name="MNU-05 · export PDF (dérivation)" classname="Carte"/>
+    <testcase name="MNU-06 · téléchargement PDF REST (auth)" classname="Carte"/>
+    <testcase name="MNU-07 · coût matière d&apos;un item" classname="Carte"/>
+  </testsuite>
+  <testsuite name="Cuisine" tests="5" failures="0" time="0.000">
+    <testcase name="KIT-01 · parser un ticket (IA — gracieux)" classname="Cuisine"/>
+    <testcase name="KIT-02 · lister les tickets" classname="Cuisine"/>
+    <testcase name="KIT-03 · récupérer un ticket" classname="Cuisine">
+      <skipped message="aucun ticket (IA indisponible)"/>
+    </testcase>
+    <testcase name="KIT-04 · envoyer le ticket en cuisine" classname="Cuisine">
+      <skipped message="aucun ticket (IA indisponible)"/>
+    </testcase>
+    <testcase name="KIT-05 · lister les tâches de cuisson" classname="Cuisine"/>
+  </testsuite>
+  <testsuite name="Courses" tests="7" failures="0" time="0.000">
+    <testcase name="SHO-01 · créer une liste de courses" classname="Courses"/>
+    <testcase name="SHO-02 · ajouter un article" classname="Courses"/>
+    <testcase name="SHO-03 · lister les articles" classname="Courses"/>
+    <testcase name="SHO-04 · cocher un article" classname="Courses"/>
+    <testcase name="SHO-05 · décocher un article" classname="Courses"/>
+    <testcase name="SHO-06 · créer un fournisseur" classname="Courses"/>
+    <testcase name="SHO-07 · lister les fournisseurs" classname="Courses"/>
+  </testsuite>
+  <testsuite name="Économie" tests="5" failures="0" time="0.000">
+    <testcase name="ECO-01 · définir un taux horaire" classname="Économie"/>
+    <testcase name="ECO-02 · lister les taux" classname="Économie"/>
+    <testcase name="ECO-03 · enregistrer une conso staff" classname="Économie"/>
+    <testcase name="ECO-04 · coût d&apos;un shift" classname="Économie"/>
+    <testcase name="ECO-05 · pourboire sur un shift" classname="Économie"/>
+  </testsuite>
+  <testsuite name="IA" tests="5" failures="0" time="0.000">
+    <testcase name="IA-01 · question IA gérée gracieusement" classname="IA"/>
+    <testcase name="IA-02 · briefing géré gracieusement" classname="IA"/>
+    <testcase name="IA-03 · onboarding generate (IA — gracieux)" classname="IA"/>
+    <testcase name="IA-04 · onboarding list" classname="IA"/>
+    <testcase name="IA-05 · onboarding check" classname="IA">
+      <skipped message="aucune checklist (IA indisponible)"/>
+    </testcase>
+  </testsuite>
+  <testsuite name="Journal" tests="4" failures="0" time="0.000">
+    <testcase name="JRN-01 · événements enregistrés (&gt;=1)" classname="Journal"/>
+    <testcase name="JRN-02 · actor/action présents" classname="Journal"/>
+    <testcase name="JRN-03 · id d&apos;événement = UUID v7 triable" classname="Journal"/>
+    <testcase name="JRN-04 · filtre par action" classname="Journal"/>
+  </testsuite>
+  <testsuite name="Intégration SG" tests="3" failures="0" time="0.000">
+    <testcase name="SG-01 · IDs shift en UUID v7" classname="Intégration SG"/>
+    <testcase name="SG-02 · Result success = {type,result}" classname="Intégration SG"/>
+    <testcase name="SG-03 · échec = {type,message}" classname="Intégration SG"/>
+  </testsuite>
+  <testsuite name="REST" tests="6" failures="0" time="0.000">
+    <testcase name="RST-01 · GET /api/employees" classname="REST"/>
+    <testcase name="RST-02 · GET /api/events" classname="REST"/>
+    <testcase name="RST-03 · GET /api/menu/cards" classname="REST"/>
+    <testcase name="RST-04 · GET /api/settings" classname="REST"/>
+    <testcase name="RST-05 · GET /api/shopping/lists" classname="REST"/>
+    <testcase name="RST-06 · GET /api/system/db-info" classname="REST"/>
+  </testsuite>
+  <testsuite name="Conformité" tests="1" failures="0" time="0.000">
+    <testcase name="COV-01 · toute commande du registre est exercée" classname="Conformité"/>
+  </testsuite>
+</testsuites>

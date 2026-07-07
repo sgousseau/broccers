@@ -3,11 +3,12 @@
 /// Clean Architecture domain : entities + ports + usecases + failures.
 /// Tous les types publics sont préfixés `Sg` ou `Br` conformément SG conventions.
 ///
-/// Migration plan : Result<T,E> et SgFailure seront remplacés par sg_core
-/// dès que sg_core aura une variante pure-Dart.
+/// Fondation : `Result<T,E>` et l'horloge viennent désormais de **sg_core**
+/// (pure-Dart depuis 2026-07-07) ; `SgFailure` (base) étend `sg_core.SgFailure`.
+/// Le journal d'événements vient de **sg_event_journal**.
 library br_core;
 
-// === Foundation (MIGRATE LATER to sg_core when pure-Dart) ===
+// === Foundation (sg_core : Result + horloge + id ; SgFailure étend sg_core) ===
 export 'src/result.dart';
 export 'src/failures.dart';
 

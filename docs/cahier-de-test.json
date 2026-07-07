@@ -1,0 +1,1351 @@
+{
+  "run": {
+    "id": "cahier-1783416328326",
+    "startedAt": "2026-07-07T11:25:28.326654",
+    "completedAt": "2026-07-07T11:25:29.941730",
+    "durationSeconds": 1,
+    "status": "ok",
+    "totalSuites": 14,
+    "passedSuites": 14,
+    "failedSuites": 0,
+    "totalTests": 70,
+    "passedTests": 67,
+    "failedTests": 0,
+    "skippedTests": 3,
+    "gitSha": "9d0a18d",
+    "gitBranch": "main",
+    "notes": "Cahier E2E — méthode SG (dart test, serveur in-process)."
+  },
+  "suites": [
+    {
+      "id": 1,
+      "app": "broccers",
+      "name": "Auth/RBAC",
+      "cahier": "AUT",
+      "tier": "A",
+      "filePath": "Auth/RBAC",
+      "passed": true,
+      "total": 4,
+      "passedCount": 4,
+      "failedCount": 0,
+      "durationMs": 0,
+      "cases": [
+        {
+          "id": 1,
+          "name": "AUTH-01 · PIN valide → JWT",
+          "passed": true,
+          "skipped": false,
+          "failReason": null,
+          "testOrder": 1,
+          "specRefs": [
+            {
+              "refType": "cahier",
+              "refValue": "AUTH-01"
+            }
+          ],
+          "screenshots": [],
+          "actions": []
+        },
+        {
+          "id": 2,
+          "name": "AUTH-02 · endpoint protégé sans token → 401",
+          "passed": true,
+          "skipped": false,
+          "failReason": null,
+          "testOrder": 2,
+          "specRefs": [
+            {
+              "refType": "cahier",
+              "refValue": "AUTH-02"
+            }
+          ],
+          "screenshots": [],
+          "actions": []
+        },
+        {
+          "id": 3,
+          "name": "AUTH-03 · PIN invalide → refus",
+          "passed": true,
+          "skipped": false,
+          "failReason": null,
+          "testOrder": 3,
+          "specRefs": [
+            {
+              "refType": "cahier",
+              "refValue": "AUTH-03"
+            }
+          ],
+          "screenshots": [],
+          "actions": []
+        },
+        {
+          "id": 4,
+          "name": "AUTH-04 · rate-limit après essais répétés (429)",
+          "passed": true,
+          "skipped": false,
+          "failReason": null,
+          "testOrder": 4,
+          "specRefs": [
+            {
+              "refType": "cahier",
+              "refValue": "AUTH-04"
+            }
+          ],
+          "screenshots": [],
+          "actions": []
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "app": "broccers",
+      "name": "Système",
+      "cahier": "SYS",
+      "tier": "A",
+      "filePath": "Système",
+      "passed": true,
+      "total": 6,
+      "passedCount": 6,
+      "failedCount": 0,
+      "durationMs": 0,
+      "cases": [
+        {
+          "id": 5,
+          "name": "SYS-01 · health répond ok (REST + commande)",
+          "passed": true,
+          "skipped": false,
+          "failReason": null,
+          "testOrder": 1,
+          "specRefs": [
+            {
+              "refType": "cahier",
+              "refValue": "SYS-01"
+            }
+          ],
+          "screenshots": [],
+          "actions": []
+        },
+        {
+          "id": 6,
+          "name": "SYS-02 · audit renvoie des compteurs",
+          "passed": true,
+          "skipped": false,
+          "failReason": null,
+          "testOrder": 2,
+          "specRefs": [
+            {
+              "refType": "cahier",
+              "refValue": "SYS-02"
+            }
+          ],
+          "screenshots": [],
+          "actions": []
+        },
+        {
+          "id": 7,
+          "name": "SYS-03 · help liste les commandes",
+          "passed": true,
+          "skipped": false,
+          "failReason": null,
+          "testOrder": 3,
+          "specRefs": [
+            {
+              "refType": "cahier",
+              "refValue": "SYS-03"
+            }
+          ],
+          "screenshots": [],
+          "actions": []
+        },
+        {
+          "id": 8,
+          "name": "SYS-04 · commande inconnue → échec",
+          "passed": true,
+          "skipped": false,
+          "failReason": null,
+          "testOrder": 4,
+          "specRefs": [
+            {
+              "refType": "cahier",
+              "refValue": "SYS-04"
+            }
+          ],
+          "screenshots": [],
+          "actions": []
+        },
+        {
+          "id": 9,
+          "name": "SYS-05 · GET /api/system/config (auth)",
+          "passed": true,
+          "skipped": false,
+          "failReason": null,
+          "testOrder": 5,
+          "specRefs": [
+            {
+              "refType": "cahier",
+              "refValue": "SYS-05"
+            }
+          ],
+          "screenshots": [],
+          "actions": []
+        },
+        {
+          "id": 10,
+          "name": "SYS-06 · doc /docs/overview servie",
+          "passed": true,
+          "skipped": false,
+          "failReason": null,
+          "testOrder": 6,
+          "specRefs": [
+            {
+              "refType": "cahier",
+              "refValue": "SYS-06"
+            }
+          ],
+          "screenshots": [],
+          "actions": []
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "app": "broccers",
+      "name": "Personnel",
+      "cahier": "PER",
+      "tier": "A",
+      "filePath": "Personnel",
+      "passed": true,
+      "total": 7,
+      "passedCount": 7,
+      "failedCount": 0,
+      "durationMs": 0,
+      "cases": [
+        {
+          "id": 11,
+          "name": "EMP-01 · créer un employé (cook/server)",
+          "passed": true,
+          "skipped": false,
+          "failReason": null,
+          "testOrder": 1,
+          "specRefs": [
+            {
+              "refType": "cahier",
+              "refValue": "EMP-01"
+            }
+          ],
+          "screenshots": [],
+          "actions": []
+        },
+        {
+          "id": 12,
+          "name": "EMP-02 · id employé = UUID v7 (sg_core)",
+          "passed": true,
+          "skipped": false,
+          "failReason": null,
+          "testOrder": 2,
+          "specRefs": [
+            {
+              "refType": "cahier",
+              "refValue": "EMP-02"
+            }
+          ],
+          "screenshots": [],
+          "actions": []
+        },
+        {
+          "id": 13,
+          "name": "EMP-03 · lister les employés (>=1)",
+          "passed": true,
+          "skipped": false,
+          "failReason": null,
+          "testOrder": 3,
+          "specRefs": [
+            {
+              "refType": "cahier",
+              "refValue": "EMP-03"
+            }
+          ],
+          "screenshots": [],
+          "actions": []
+        },
+        {
+          "id": 14,
+          "name": "EMP-04 · récupérer un employé par id",
+          "passed": true,
+          "skipped": false,
+          "failReason": null,
+          "testOrder": 4,
+          "specRefs": [
+            {
+              "refType": "cahier",
+              "refValue": "EMP-04"
+            }
+          ],
+          "screenshots": [],
+          "actions": []
+        },
+        {
+          "id": 15,
+          "name": "EMP-05 · rôle inconnu → invalid_args",
+          "passed": true,
+          "skipped": false,
+          "failReason": null,
+          "testOrder": 5,
+          "specRefs": [
+            {
+              "refType": "cahier",
+              "refValue": "EMP-05"
+            }
+          ],
+          "screenshots": [],
+          "actions": []
+        },
+        {
+          "id": 16,
+          "name": "EMP-06 · modifier les rôles",
+          "passed": true,
+          "skipped": false,
+          "failReason": null,
+          "testOrder": 6,
+          "specRefs": [
+            {
+              "refType": "cahier",
+              "refValue": "EMP-06"
+            }
+          ],
+          "screenshots": [],
+          "actions": []
+        },
+        {
+          "id": 17,
+          "name": "EMP-07 · planning hebdo",
+          "passed": true,
+          "skipped": false,
+          "failReason": null,
+          "testOrder": 7,
+          "specRefs": [
+            {
+              "refType": "cahier",
+              "refValue": "EMP-07"
+            }
+          ],
+          "screenshots": [],
+          "actions": []
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "app": "broccers",
+      "name": "Shifts",
+      "cahier": "SHI",
+      "tier": "A",
+      "filePath": "Shifts",
+      "passed": true,
+      "total": 6,
+      "passedCount": 6,
+      "failedCount": 0,
+      "durationMs": 0,
+      "cases": [
+        {
+          "id": 18,
+          "name": "SHF-01 · clock-in → shift actif",
+          "passed": true,
+          "skipped": false,
+          "failReason": null,
+          "testOrder": 1,
+          "specRefs": [
+            {
+              "refType": "cahier",
+              "refValue": "SHF-01"
+            }
+          ],
+          "screenshots": [],
+          "actions": []
+        },
+        {
+          "id": 19,
+          "name": "SHF-02 · shift actif pour l'employé",
+          "passed": true,
+          "skipped": false,
+          "failReason": null,
+          "testOrder": 2,
+          "specRefs": [
+            {
+              "refType": "cahier",
+              "refValue": "SHF-02"
+            }
+          ],
+          "screenshots": [],
+          "actions": []
+        },
+        {
+          "id": 20,
+          "name": "SHF-03 · segments du shift (>=1)",
+          "passed": true,
+          "skipped": false,
+          "failReason": null,
+          "testOrder": 3,
+          "specRefs": [
+            {
+              "refType": "cahier",
+              "refValue": "SHF-03"
+            }
+          ],
+          "screenshots": [],
+          "actions": []
+        },
+        {
+          "id": 21,
+          "name": "SHF-04 · changement de rôle en shift",
+          "passed": true,
+          "skipped": false,
+          "failReason": null,
+          "testOrder": 4,
+          "specRefs": [
+            {
+              "refType": "cahier",
+              "refValue": "SHF-04"
+            }
+          ],
+          "screenshots": [],
+          "actions": []
+        },
+        {
+          "id": 22,
+          "name": "SHF-05 · clock-in sans --employee → invalid",
+          "passed": true,
+          "skipped": false,
+          "failReason": null,
+          "testOrder": 5,
+          "specRefs": [
+            {
+              "refType": "cahier",
+              "refValue": "SHF-05"
+            }
+          ],
+          "screenshots": [],
+          "actions": []
+        },
+        {
+          "id": 23,
+          "name": "SHF-06 · lister les shifts",
+          "passed": true,
+          "skipped": false,
+          "failReason": null,
+          "testOrder": 6,
+          "specRefs": [
+            {
+              "refType": "cahier",
+              "refValue": "SHF-06"
+            }
+          ],
+          "screenshots": [],
+          "actions": []
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "app": "broccers",
+      "name": "Pauses",
+      "cahier": "PAU",
+      "tier": "A",
+      "filePath": "Pauses",
+      "passed": true,
+      "total": 4,
+      "passedCount": 4,
+      "failedCount": 0,
+      "durationMs": 0,
+      "cases": [
+        {
+          "id": 24,
+          "name": "BRK-01 · démarrer une pause légale",
+          "passed": true,
+          "skipped": false,
+          "failReason": null,
+          "testOrder": 1,
+          "specRefs": [
+            {
+              "refType": "cahier",
+              "refValue": "BRK-01"
+            }
+          ],
+          "screenshots": [],
+          "actions": []
+        },
+        {
+          "id": 25,
+          "name": "BRK-02 · pause active",
+          "passed": true,
+          "skipped": false,
+          "failReason": null,
+          "testOrder": 2,
+          "specRefs": [
+            {
+              "refType": "cahier",
+              "refValue": "BRK-02"
+            }
+          ],
+          "screenshots": [],
+          "actions": []
+        },
+        {
+          "id": 26,
+          "name": "BRK-03 · terminer la pause",
+          "passed": true,
+          "skipped": false,
+          "failReason": null,
+          "testOrder": 3,
+          "specRefs": [
+            {
+              "refType": "cahier",
+              "refValue": "BRK-03"
+            }
+          ],
+          "screenshots": [],
+          "actions": []
+        },
+        {
+          "id": 27,
+          "name": "BRK-04 · break sans sous-commande → invalid",
+          "passed": true,
+          "skipped": false,
+          "failReason": null,
+          "testOrder": 4,
+          "specRefs": [
+            {
+              "refType": "cahier",
+              "refValue": "BRK-04"
+            }
+          ],
+          "screenshots": [],
+          "actions": []
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "app": "broccers",
+      "name": "Carte",
+      "cahier": "CAR",
+      "tier": "A",
+      "filePath": "Carte",
+      "passed": true,
+      "total": 7,
+      "passedCount": 7,
+      "failedCount": 0,
+      "durationMs": 0,
+      "cases": [
+        {
+          "id": 28,
+          "name": "MNU-01 · créer une carte exemple",
+          "passed": true,
+          "skipped": false,
+          "failReason": null,
+          "testOrder": 1,
+          "specRefs": [
+            {
+              "refType": "cahier",
+              "refValue": "MNU-01"
+            }
+          ],
+          "screenshots": [],
+          "actions": []
+        },
+        {
+          "id": 29,
+          "name": "MNU-02 · lister les cartes",
+          "passed": true,
+          "skipped": false,
+          "failReason": null,
+          "testOrder": 2,
+          "specRefs": [
+            {
+              "refType": "cahier",
+              "refValue": "MNU-02"
+            }
+          ],
+          "screenshots": [],
+          "actions": []
+        },
+        {
+          "id": 30,
+          "name": "MNU-03 · publier la carte (versioning)",
+          "passed": true,
+          "skipped": false,
+          "failReason": null,
+          "testOrder": 3,
+          "specRefs": [
+            {
+              "refType": "cahier",
+              "refValue": "MNU-03"
+            }
+          ],
+          "screenshots": [],
+          "actions": []
+        },
+        {
+          "id": 31,
+          "name": "MNU-04 · carte courante",
+          "passed": true,
+          "skipped": false,
+          "failReason": null,
+          "testOrder": 4,
+          "specRefs": [
+            {
+              "refType": "cahier",
+              "refValue": "MNU-04"
+            }
+          ],
+          "screenshots": [],
+          "actions": []
+        },
+        {
+          "id": 32,
+          "name": "MNU-05 · export PDF (dérivation)",
+          "passed": true,
+          "skipped": false,
+          "failReason": null,
+          "testOrder": 5,
+          "specRefs": [
+            {
+              "refType": "cahier",
+              "refValue": "MNU-05"
+            }
+          ],
+          "screenshots": [],
+          "actions": []
+        },
+        {
+          "id": 33,
+          "name": "MNU-06 · téléchargement PDF REST (auth)",
+          "passed": true,
+          "skipped": false,
+          "failReason": null,
+          "testOrder": 6,
+          "specRefs": [
+            {
+              "refType": "cahier",
+              "refValue": "MNU-06"
+            }
+          ],
+          "screenshots": [],
+          "actions": []
+        },
+        {
+          "id": 34,
+          "name": "MNU-07 · coût matière d'un item",
+          "passed": true,
+          "skipped": false,
+          "failReason": null,
+          "testOrder": 7,
+          "specRefs": [
+            {
+              "refType": "cahier",
+              "refValue": "MNU-07"
+            }
+          ],
+          "screenshots": [],
+          "actions": []
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "app": "broccers",
+      "name": "Cuisine",
+      "cahier": "CUI",
+      "tier": "A",
+      "filePath": "Cuisine",
+      "passed": true,
+      "total": 5,
+      "passedCount": 3,
+      "failedCount": 0,
+      "durationMs": 0,
+      "cases": [
+        {
+          "id": 35,
+          "name": "KIT-01 · parser un ticket (IA — gracieux)",
+          "passed": true,
+          "skipped": false,
+          "failReason": null,
+          "testOrder": 1,
+          "specRefs": [
+            {
+              "refType": "cahier",
+              "refValue": "KIT-01"
+            }
+          ],
+          "screenshots": [],
+          "actions": []
+        },
+        {
+          "id": 36,
+          "name": "KIT-02 · lister les tickets",
+          "passed": true,
+          "skipped": false,
+          "failReason": null,
+          "testOrder": 2,
+          "specRefs": [
+            {
+              "refType": "cahier",
+              "refValue": "KIT-02"
+            }
+          ],
+          "screenshots": [],
+          "actions": []
+        },
+        {
+          "id": 37,
+          "name": "KIT-03 · récupérer un ticket",
+          "passed": false,
+          "skipped": true,
+          "failReason": "aucun ticket (IA indisponible)",
+          "testOrder": 3,
+          "specRefs": [
+            {
+              "refType": "cahier",
+              "refValue": "KIT-03"
+            }
+          ],
+          "screenshots": [],
+          "actions": []
+        },
+        {
+          "id": 38,
+          "name": "KIT-04 · envoyer le ticket en cuisine",
+          "passed": false,
+          "skipped": true,
+          "failReason": "aucun ticket (IA indisponible)",
+          "testOrder": 4,
+          "specRefs": [
+            {
+              "refType": "cahier",
+              "refValue": "KIT-04"
+            }
+          ],
+          "screenshots": [],
+          "actions": []
+        },
+        {
+          "id": 39,
+          "name": "KIT-05 · lister les tâches de cuisson",
+          "passed": true,
+          "skipped": false,
+          "failReason": null,
+          "testOrder": 5,
+          "specRefs": [
+            {
+              "refType": "cahier",
+              "refValue": "KIT-05"
+            }
+          ],
+          "screenshots": [],
+          "actions": []
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "app": "broccers",
+      "name": "Courses",
+      "cahier": "COU",
+      "tier": "A",
+      "filePath": "Courses",
+      "passed": true,
+      "total": 7,
+      "passedCount": 7,
+      "failedCount": 0,
+      "durationMs": 0,
+      "cases": [
+        {
+          "id": 40,
+          "name": "SHO-01 · créer une liste de courses",
+          "passed": true,
+          "skipped": false,
+          "failReason": null,
+          "testOrder": 1,
+          "specRefs": [
+            {
+              "refType": "cahier",
+              "refValue": "SHO-01"
+            }
+          ],
+          "screenshots": [],
+          "actions": []
+        },
+        {
+          "id": 41,
+          "name": "SHO-02 · ajouter un article",
+          "passed": true,
+          "skipped": false,
+          "failReason": null,
+          "testOrder": 2,
+          "specRefs": [
+            {
+              "refType": "cahier",
+              "refValue": "SHO-02"
+            }
+          ],
+          "screenshots": [],
+          "actions": []
+        },
+        {
+          "id": 42,
+          "name": "SHO-03 · lister les articles",
+          "passed": true,
+          "skipped": false,
+          "failReason": null,
+          "testOrder": 3,
+          "specRefs": [
+            {
+              "refType": "cahier",
+              "refValue": "SHO-03"
+            }
+          ],
+          "screenshots": [],
+          "actions": []
+        },
+        {
+          "id": 43,
+          "name": "SHO-04 · cocher un article",
+          "passed": true,
+          "skipped": false,
+          "failReason": null,
+          "testOrder": 4,
+          "specRefs": [
+            {
+              "refType": "cahier",
+              "refValue": "SHO-04"
+            }
+          ],
+          "screenshots": [],
+          "actions": []
+        },
+        {
+          "id": 44,
+          "name": "SHO-05 · décocher un article",
+          "passed": true,
+          "skipped": false,
+          "failReason": null,
+          "testOrder": 5,
+          "specRefs": [
+            {
+              "refType": "cahier",
+              "refValue": "SHO-05"
+            }
+          ],
+          "screenshots": [],
+          "actions": []
+        },
+        {
+          "id": 45,
+          "name": "SHO-06 · créer un fournisseur",
+          "passed": true,
+          "skipped": false,
+          "failReason": null,
+          "testOrder": 6,
+          "specRefs": [
+            {
+              "refType": "cahier",
+              "refValue": "SHO-06"
+            }
+          ],
+          "screenshots": [],
+          "actions": []
+        },
+        {
+          "id": 46,
+          "name": "SHO-07 · lister les fournisseurs",
+          "passed": true,
+          "skipped": false,
+          "failReason": null,
+          "testOrder": 7,
+          "specRefs": [
+            {
+              "refType": "cahier",
+              "refValue": "SHO-07"
+            }
+          ],
+          "screenshots": [],
+          "actions": []
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "app": "broccers",
+      "name": "Économie",
+      "cahier": "CON",
+      "tier": "A",
+      "filePath": "Économie",
+      "passed": true,
+      "total": 5,
+      "passedCount": 5,
+      "failedCount": 0,
+      "durationMs": 0,
+      "cases": [
+        {
+          "id": 47,
+          "name": "ECO-01 · définir un taux horaire",
+          "passed": true,
+          "skipped": false,
+          "failReason": null,
+          "testOrder": 1,
+          "specRefs": [
+            {
+              "refType": "cahier",
+              "refValue": "ECO-01"
+            }
+          ],
+          "screenshots": [],
+          "actions": []
+        },
+        {
+          "id": 48,
+          "name": "ECO-02 · lister les taux",
+          "passed": true,
+          "skipped": false,
+          "failReason": null,
+          "testOrder": 2,
+          "specRefs": [
+            {
+              "refType": "cahier",
+              "refValue": "ECO-02"
+            }
+          ],
+          "screenshots": [],
+          "actions": []
+        },
+        {
+          "id": 49,
+          "name": "ECO-03 · enregistrer une conso staff",
+          "passed": true,
+          "skipped": false,
+          "failReason": null,
+          "testOrder": 3,
+          "specRefs": [
+            {
+              "refType": "cahier",
+              "refValue": "ECO-03"
+            }
+          ],
+          "screenshots": [],
+          "actions": []
+        },
+        {
+          "id": 50,
+          "name": "ECO-04 · coût d'un shift",
+          "passed": true,
+          "skipped": false,
+          "failReason": null,
+          "testOrder": 4,
+          "specRefs": [
+            {
+              "refType": "cahier",
+              "refValue": "ECO-04"
+            }
+          ],
+          "screenshots": [],
+          "actions": []
+        },
+        {
+          "id": 51,
+          "name": "ECO-05 · pourboire sur un shift",
+          "passed": true,
+          "skipped": false,
+          "failReason": null,
+          "testOrder": 5,
+          "specRefs": [
+            {
+              "refType": "cahier",
+              "refValue": "ECO-05"
+            }
+          ],
+          "screenshots": [],
+          "actions": []
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "app": "broccers",
+      "name": "IA",
+      "cahier": "IAX",
+      "tier": "A",
+      "filePath": "IA",
+      "passed": true,
+      "total": 5,
+      "passedCount": 4,
+      "failedCount": 0,
+      "durationMs": 0,
+      "cases": [
+        {
+          "id": 52,
+          "name": "IA-01 · question IA gérée gracieusement",
+          "passed": true,
+          "skipped": false,
+          "failReason": null,
+          "testOrder": 1,
+          "specRefs": [
+            {
+              "refType": "cahier",
+              "refValue": "IA-01"
+            }
+          ],
+          "screenshots": [],
+          "actions": []
+        },
+        {
+          "id": 53,
+          "name": "IA-02 · briefing géré gracieusement",
+          "passed": true,
+          "skipped": false,
+          "failReason": null,
+          "testOrder": 2,
+          "specRefs": [
+            {
+              "refType": "cahier",
+              "refValue": "IA-02"
+            }
+          ],
+          "screenshots": [],
+          "actions": []
+        },
+        {
+          "id": 54,
+          "name": "IA-03 · onboarding generate (IA — gracieux)",
+          "passed": true,
+          "skipped": false,
+          "failReason": null,
+          "testOrder": 3,
+          "specRefs": [
+            {
+              "refType": "cahier",
+              "refValue": "IA-03"
+            }
+          ],
+          "screenshots": [],
+          "actions": []
+        },
+        {
+          "id": 55,
+          "name": "IA-04 · onboarding list",
+          "passed": true,
+          "skipped": false,
+          "failReason": null,
+          "testOrder": 4,
+          "specRefs": [
+            {
+              "refType": "cahier",
+              "refValue": "IA-04"
+            }
+          ],
+          "screenshots": [],
+          "actions": []
+        },
+        {
+          "id": 56,
+          "name": "IA-05 · onboarding check",
+          "passed": false,
+          "skipped": true,
+          "failReason": "aucune checklist (IA indisponible)",
+          "testOrder": 5,
+          "specRefs": [
+            {
+              "refType": "cahier",
+              "refValue": "IA-05"
+            }
+          ],
+          "screenshots": [],
+          "actions": []
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "app": "broccers",
+      "name": "Journal",
+      "cahier": "JOU",
+      "tier": "A",
+      "filePath": "Journal",
+      "passed": true,
+      "total": 4,
+      "passedCount": 4,
+      "failedCount": 0,
+      "durationMs": 0,
+      "cases": [
+        {
+          "id": 57,
+          "name": "JRN-01 · événements enregistrés (>=1)",
+          "passed": true,
+          "skipped": false,
+          "failReason": null,
+          "testOrder": 1,
+          "specRefs": [
+            {
+              "refType": "cahier",
+              "refValue": "JRN-01"
+            }
+          ],
+          "screenshots": [],
+          "actions": []
+        },
+        {
+          "id": 58,
+          "name": "JRN-02 · actor/action présents",
+          "passed": true,
+          "skipped": false,
+          "failReason": null,
+          "testOrder": 2,
+          "specRefs": [
+            {
+              "refType": "cahier",
+              "refValue": "JRN-02"
+            }
+          ],
+          "screenshots": [],
+          "actions": []
+        },
+        {
+          "id": 59,
+          "name": "JRN-03 · id d'événement = UUID v7 triable",
+          "passed": true,
+          "skipped": false,
+          "failReason": null,
+          "testOrder": 3,
+          "specRefs": [
+            {
+              "refType": "cahier",
+              "refValue": "JRN-03"
+            }
+          ],
+          "screenshots": [],
+          "actions": []
+        },
+        {
+          "id": 60,
+          "name": "JRN-04 · filtre par action",
+          "passed": true,
+          "skipped": false,
+          "failReason": null,
+          "testOrder": 4,
+          "specRefs": [
+            {
+              "refType": "cahier",
+              "refValue": "JRN-04"
+            }
+          ],
+          "screenshots": [],
+          "actions": []
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "app": "broccers",
+      "name": "Intégration SG",
+      "cahier": "INT",
+      "tier": "A",
+      "filePath": "Intégration SG",
+      "passed": true,
+      "total": 3,
+      "passedCount": 3,
+      "failedCount": 0,
+      "durationMs": 0,
+      "cases": [
+        {
+          "id": 61,
+          "name": "SG-01 · IDs shift en UUID v7",
+          "passed": true,
+          "skipped": false,
+          "failReason": null,
+          "testOrder": 1,
+          "specRefs": [
+            {
+              "refType": "cahier",
+              "refValue": "SG-01"
+            }
+          ],
+          "screenshots": [],
+          "actions": []
+        },
+        {
+          "id": 62,
+          "name": "SG-02 · Result success = {type,result}",
+          "passed": true,
+          "skipped": false,
+          "failReason": null,
+          "testOrder": 2,
+          "specRefs": [
+            {
+              "refType": "cahier",
+              "refValue": "SG-02"
+            }
+          ],
+          "screenshots": [],
+          "actions": []
+        },
+        {
+          "id": 63,
+          "name": "SG-03 · échec = {type,message}",
+          "passed": true,
+          "skipped": false,
+          "failReason": null,
+          "testOrder": 3,
+          "specRefs": [
+            {
+              "refType": "cahier",
+              "refValue": "SG-03"
+            }
+          ],
+          "screenshots": [],
+          "actions": []
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "app": "broccers",
+      "name": "REST",
+      "cahier": "RES",
+      "tier": "A",
+      "filePath": "REST",
+      "passed": true,
+      "total": 6,
+      "passedCount": 6,
+      "failedCount": 0,
+      "durationMs": 0,
+      "cases": [
+        {
+          "id": 64,
+          "name": "RST-01 · GET /api/employees",
+          "passed": true,
+          "skipped": false,
+          "failReason": null,
+          "testOrder": 1,
+          "specRefs": [
+            {
+              "refType": "cahier",
+              "refValue": "RST-01"
+            }
+          ],
+          "screenshots": [],
+          "actions": []
+        },
+        {
+          "id": 65,
+          "name": "RST-02 · GET /api/events",
+          "passed": true,
+          "skipped": false,
+          "failReason": null,
+          "testOrder": 2,
+          "specRefs": [
+            {
+              "refType": "cahier",
+              "refValue": "RST-02"
+            }
+          ],
+          "screenshots": [],
+          "actions": []
+        },
+        {
+          "id": 66,
+          "name": "RST-03 · GET /api/menu/cards",
+          "passed": true,
+          "skipped": false,
+          "failReason": null,
+          "testOrder": 3,
+          "specRefs": [
+            {
+              "refType": "cahier",
+              "refValue": "RST-03"
+            }
+          ],
+          "screenshots": [],
+          "actions": []
+        },
+        {
+          "id": 67,
+          "name": "RST-04 · GET /api/settings",
+          "passed": true,
+          "skipped": false,
+          "failReason": null,
+          "testOrder": 4,
+          "specRefs": [
+            {
+              "refType": "cahier",
+              "refValue": "RST-04"
+            }
+          ],
+          "screenshots": [],
+          "actions": []
+        },
+        {
+          "id": 68,
+          "name": "RST-05 · GET /api/shopping/lists",
+          "passed": true,
+          "skipped": false,
+          "failReason": null,
+          "testOrder": 5,
+          "specRefs": [
+            {
+              "refType": "cahier",
+              "refValue": "RST-05"
+            }
+          ],
+          "screenshots": [],
+          "actions": []
+        },
+        {
+          "id": 69,
+          "name": "RST-06 · GET /api/system/db-info",
+          "passed": true,
+          "skipped": false,
+          "failReason": null,
+          "testOrder": 6,
+          "specRefs": [
+            {
+              "refType": "cahier",
+              "refValue": "RST-06"
+            }
+          ],
+          "screenshots": [],
+          "actions": []
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "app": "broccers",
+      "name": "Conformité",
+      "cahier": "CON",
+      "tier": "A",
+      "filePath": "Conformité",
+      "passed": true,
+      "total": 1,
+      "passedCount": 1,
+      "failedCount": 0,
+      "durationMs": 0,
+      "cases": [
+        {
+          "id": 70,
+          "name": "COV-01 · toute commande du registre est exercée",
+          "passed": true,
+          "skipped": false,
+          "failReason": null,
+          "testOrder": 1,
+          "specRefs": [
+            {
+              "refType": "cahier",
+              "refValue": "COV-01"
+            }
+          ],
+          "screenshots": [],
+          "actions": []
+        }
+      ]
+    }
+  ]
+}

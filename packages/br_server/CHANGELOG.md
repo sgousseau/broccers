@@ -1,5 +1,29 @@
 # Changelog — br_server
 
+## [Unreleased] — 2026-07-07 — Migration SG frameworks
+### Changed
+- **Génération d'IDs via `SgUuidV7`** (port `SgIdPort` de `sg_core`, réexporté par
+  br_core) au lieu de `uuid.v4()`. Les IDs (`sh-`, `seg-`, `evt-`, `card-`, `emp-`…)
+  sont désormais des **UUID v7** triables par timestamp — idéaux pour les clés
+  d'événements et la pagination du journal. Dépendance `uuid` retirée.
+- Aucune dép `sg_*` directe : les types SG transitent par `br_core`.
+- Compile natif (`dart compile exe`) et boot vérifiés OK après passage de
+  `sg_core` en pure-Dart (aucune régression de la contrainte serveur natif).
+### Fixed
+- **Rate-limit d'auth → HTTP 429** (au lieu de 401, indiscernable d'un mauvais
+  PIN). Via `SgBrocRateLimitFailure`. Finding remonté par le cahier de test.
+### Added
+- Route `/docs/cahier` servant le rapport du cahier de test E2E.
+- **`applySqliteLinuxFallback()`** (`src/sqlite_open.dart`) : le serveur charge
+  SQLite via un override Dart (`libsqlite3.so` → `.so.0`). Supprime le besoin de
+  symlink Docker / `LD_LIBRARY_PATH`. Appelé au démarrage.
+- `BrServerBuilder.start` : paramètres optionnels `pinBcryptHash`/`jwtSecret`
+  pour injecter les secrets (tests in-process) sans variables d'environnement.
+- **Cahier de test E2E en `dart test`** (`test/cahier_e2e_test.dart` +
+  `test/cahier/harness.dart`) : boote le serveur in-process et exerce 100% des
+  commandes + REST + auth/RBAC. Aucun script shell. Rapport produit par le canon
+  **`sg_test_report`** (HTML/JSON/JUnit) + **coverage guard** contre le registre.
+
 ## [0.6.0] — 2026-06-01 — Phase F
 ### Added
 - Migrations SQLite : tables `settings`, `ingredients`, `recipe_ingredients`, `food_waste`, `broc_tables` + colonne `menu_items.unavailable_reason`.

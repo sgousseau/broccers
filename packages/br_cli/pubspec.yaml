@@ -1,6 +1,6 @@
 name: br_cli
-description: Broccers — CLI br (auth, employee, shift, break, menu, shopping, ask, print). MIGRATE LATER to sg_cli.
-version: 0.1.0
+description: Broccers — CLI br (façade command-first + REPL) construit sur sg_cli. Inclut la TUI br-tui.
+version: 0.2.0
 publish_to: none
 
 resolution: workspace
@@ -14,6 +14,16 @@ dependencies:
   args: ^2.5.0
   http: ^1.2.2
   meta: ^1.16.0
+  sg_core:
+    git:
+      url: git@github-perso:sgousseau/sg-packages.git
+      ref: main
+      path: packages/sg_core
+  sg_cli:
+    git:
+      url: git@github-perso:sgousseau/sg-packages.git
+      ref: main
+      path: packages/sg_cli
 
 dev_dependencies:
   test: ^1.25.0

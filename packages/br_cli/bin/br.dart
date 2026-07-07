@@ -1,143 +1,99 @@
-import 'dart:convert';
 import 'dart:io';
 
-import 'package:args/command_runner.dart';
 import 'package:br_cli/br_cli.dart';
+import 'package:sg_cli/sg_cli.dart';
+
+const _reset = '\x1b[0m';
+const _bold = '\x1b[1m';
+const _dim = '\x1b[2m';
+const _green = '\x1b[32m';
+const _red = '\x1b[31m';
+const _cyan = '\x1b[36m';
 
 Future<void> main(List<String> args) async {
+  // Note : le logger debug interne de sg_cli n'apparaît qu'en `dart run` (JIT) ;
+  // le binaire AOT (livré/Docker) est silencieux (mode product). Le CLI affiche
+  // son propre rendu ✓/✗ via _printResult.
   final baseUrl = Uri.parse(
     Platform.environment['BR_SERVER_URL'] ?? 'http://127.0.0.1:8444',
   );
-  final api = BrApiClient(baseUrl: baseUrl);
+  final ctx = BrCliContext(BrApiClient(baseUrl: baseUrl));
+  final commands = buildBrCommands();
+  // Sortie bufferisée → on supprime le log verbeux de sg_cli ; le CLI affiche
+  // lui-même un rendu propre (✓/✗ + JSON) via _printResult.
+  final executor = SgCommandExecutor<BrCliContext>(
+    commands,
+    outputPort: SgBufferOutput(),
+  );
 
-  final runner = CommandRunner<int>(
-    'br',
-    'Broccers CLI — auth, employee, shift, break, menu, shopping, ask, print.\n'
-        'Server : \$BR_SERVER_URL (default http://127.0.0.1:8444)',
-  )
-    ..addCommand(_HealthCmd(api))
-    ..addCommand(_AuthCmd(api))
-    ..addCommand(_CmdCmd(api))
-    ..addCommand(_PdfCmd(api));
-
-  try {
-    final exitCode = await runner.run(args) ?? 0;
-    exit(exitCode);
-  } on UsageException catch (e) {
-    print(e);
-    exit(64);
+  // Mode REPL si aucun argument.
+  if (args.isEmpty) {
+    await _repl(ctx, executor, commands, baseUrl);
+    return;
   }
+
+  final input = args.join(' ');
+  if (_isHelp(input)) {
+    _printHelp(commands, baseUrl);
+    return;
+  }
+  final result = await executor.execute(ctx, input);
+  _printResult(result);
+  exit(result.success ? 0 : 1);
 }
 
-class _HealthCmd extends Command<int> {
-  @override
-  String get name => 'health';
-  @override
-  String get description => 'Ping le serveur';
-  final BrApiClient api;
-  _HealthCmd(this.api);
-  @override
-  Future<int> run() async {
-    final r = await api.health();
-    return r.when(
-      success: (body) {
-        print('OK — ${body['service']} v${body['version']} now=${body['now']}');
-        return 0;
-      },
-      failure: (e) {
-        print('FAIL — ${e.message}');
-        return 1;
-      },
-    );
-  }
-}
+bool _isHelp(String s) =>
+    s == 'help' || s == '--help' || s == '-h' || s == '?';
 
-class _AuthCmd extends Command<int> {
-  @override
-  String get name => 'auth';
-  @override
-  String get description => 'Authentifie via PIN (cache JWT dans ~/.broccers/cli-jwt)';
-  final BrApiClient api;
-  _AuthCmd(this.api);
-  @override
-  Future<int> run() async {
-    final rest = argResults!.rest;
-    if (rest.isEmpty) {
-      print('Usage: br auth <pin>');
-      return 64;
+Future<void> _repl(
+  BrCliContext ctx,
+  SgCommandExecutor<BrCliContext> executor,
+  List<SgCliCommand<BrCliContext>> commands,
+  Uri baseUrl,
+) async {
+  stdout.writeln('${_bold}Broccers CLI$_reset ${_dim}— $baseUrl$_reset');
+  stdout.writeln('${_dim}Tape `help` pour la liste, `quit` pour sortir.$_reset');
+  while (true) {
+    stdout.write('${_cyan}br>$_reset ');
+    final line = stdin.readLineSync();
+    if (line == null) break; // EOF (Ctrl-D)
+    final trimmed = line.trim();
+    if (trimmed.isEmpty) continue;
+    if (trimmed == 'quit' || trimmed == 'exit' || trimmed == 'q') break;
+    if (_isHelp(trimmed)) {
+      _printHelp(commands, baseUrl);
+      continue;
     }
-    final r = await api.authenticate(rest.first);
-    return r.when(
-      success: (_) {
-        print('OK — JWT cached.');
-        return 0;
-      },
-      failure: (e) {
-        print('FAIL — ${e.message}');
-        return 1;
-      },
-    );
+    final result = await executor.execute(ctx, trimmed);
+    _printResult(result);
+  }
+  stdout.writeln('${_dim}À bientôt.$_reset');
+}
+
+void _printResult(SgCommandResult result) {
+  if (result.success) {
+    stdout.writeln('$_green✓$_reset ${result.message}');
+  } else {
+    stderr.writeln('$_red✗$_reset ${result.message}');
   }
 }
 
-class _CmdCmd extends Command<int> {
-  @override
-  String get name => 'cmd';
-  @override
-  String get description =>
-      'Exécute une commande TestControlServer (proxy /api/command)';
-  final BrApiClient api;
-  _CmdCmd(this.api);
-  @override
-  Future<int> run() async {
-    final rest = argResults!.rest;
-    if (rest.isEmpty) {
-      print('Usage: br cmd <command-string>\n'
-          'Ex   : br cmd "menu create-sample --name \\"Carte du jour\\""');
-      return 64;
+void _printHelp(List<SgCliCommand<BrCliContext>> commands, Uri baseUrl) {
+  stdout.writeln('${_bold}Broccers CLI$_reset — gestion brasserie Broc');
+  stdout.writeln('${_dim}Serveur : $baseUrl (\$BR_SERVER_URL)$_reset\n');
+  stdout.writeln('Usage : ${_bold}br <commande> [sous-commande] [options]$_reset');
+  stdout.writeln('        ${_bold}br$_reset  ${_dim}(sans argument → mode interactif REPL)$_reset\n');
+  final byCategory = <String, List<SgCliCommand<BrCliContext>>>{};
+  for (final c in commands) {
+    byCategory.putIfAbsent(c.category, () => []).add(c);
+  }
+  for (final entry in byCategory.entries) {
+    stdout.writeln('$_bold${entry.key}$_reset');
+    for (final c in entry.value) {
+      final pad = c.name.padRight(12);
+      stdout.writeln('  $_cyan$pad$_reset ${c.description}');
     }
-    final r = await api.command(rest.join(' '));
-    return r.when(
-      success: (resp) {
-        print(const JsonEncoder.withIndent('  ').convert(resp));
-        return resp['type'] == 'success' ? 0 : 1;
-      },
-      failure: (e) {
-        print('FAIL — ${e.message}');
-        return 1;
-      },
-    );
+    stdout.writeln('');
   }
-}
-
-class _PdfCmd extends Command<int> {
-  @override
-  String get name => 'pdf';
-  @override
-  String get description => 'Télécharge un PDF carte';
-  final BrApiClient api;
-  _PdfCmd(this.api) {
-    argParser.addOption('out', help: 'Chemin de sortie', defaultsTo: './menu.pdf');
-  }
-  @override
-  Future<int> run() async {
-    final rest = argResults!.rest;
-    if (rest.isEmpty) {
-      print('Usage: br pdf <card-id> [--out path]');
-      return 64;
-    }
-    final r = await api.downloadPdf(rest.first);
-    return r.when(
-      success: (bytes) {
-        final out = argResults!['out'] as String;
-        File(out).writeAsBytesSync(bytes);
-        print('PDF saved : $out (${(bytes.length / 1024).toStringAsFixed(1)} KB)');
-        return 0;
-      },
-      failure: (e) {
-        print('FAIL — ${e.message}');
-        return 1;
-      },
-    );
-  }
+  stdout.writeln('${_dim}Astuce : `br <groupe>` sans sous-commande affiche son usage détaillé (renvoyé par le serveur).$_reset');
 }

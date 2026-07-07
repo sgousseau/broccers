@@ -1,6 +1,11 @@
-// MIGRATE LATER : Material → sg_ui (SgApp, SgCard, SgButton, etc.).
+// Migration sg_ui (2026-07-07) : sg_ui/sg_core/sg_responsive câblés (blocages
+// historiques levés — sg_core pure-Dart + resolution:workspace consommable).
+// Fondation Riverpod + SgProviderLogger active ci-dessous. Reste : conversion
+// progressive des primitives Material → widgets sg_ui écran par écran.
 
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:sg_ui/sg_ui.dart' show SgProviderLogger;
 
 import 'src/admin_screen.dart';
 import 'src/api.dart';
@@ -14,7 +19,14 @@ const _apiBase = String.fromEnvironment(
 );
 
 void main() {
-  runApp(const BroccersApp());
+  // Fondation SG : ProviderScope (Riverpod) + SgProviderLogger (observability
+  // sg_ui — logge erreurs et changements d'état des providers).
+  runApp(
+    ProviderScope(
+      observers: [SgProviderLogger()],
+      child: const BroccersApp(),
+    ),
+  );
 }
 
 /// Identité visuelle Broc — Café Broc, 1 Rue du Canal, Villeurbanne (Puces du Canal).
