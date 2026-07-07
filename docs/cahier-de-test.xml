@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuites name="cahier-1783428675828" tests="73" failures="0" skipped="3" time="0">
+<testsuites name="cahier-1783429122952" tests="73" failures="0" skipped="3" time="0">
   <testsuite name="Auth/RBAC" tests="4" failures="0" time="0.000">
     <testcase name="AUTH-01 · PIN valide → JWT" classname="Auth/RBAC"/>
     <testcase name="AUTH-02 · endpoint protégé sans token → 401" classname="Auth/RBAC"/>

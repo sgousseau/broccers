@@ -66,7 +66,8 @@ void _size(WidgetTester tester) {
 /// Formulaire « créer un employé » avec les vrais composants (SgTextField +
 /// SgButton) et **tracking analytics réel** : au clic, on `track()` l'événement.
 class _CreateForm extends StatefulWidget {
-  const _CreateForm();
+  final SgAnalyticsCollector analytics; // injecté (pas de singleton)
+  const _CreateForm({required this.analytics});
   @override
   State<_CreateForm> createState() => _CreateFormState();
 }
@@ -90,8 +91,8 @@ class _CreateFormState extends State<_CreateForm> {
                 icon: Icons.person_add,
                 onPressed: () {
                   final name = _ctrl.text.trim();
-                  // ANALYTICS : l'interaction est enregistrée (sink lisible en test).
-                  SgAnalyticsCollector().track(
+                  // ANALYTICS : via le collector INJECTÉ (isolé, testable).
+                  widget.analytics.track(
                     'broccers:employee:create:click',
                     data: {'name': name},
                   );
@@ -111,10 +112,10 @@ class _CreateFormState extends State<_CreateForm> {
       );
 }
 
-Widget _formApp() => MaterialApp(
+Widget _formApp(SgAnalyticsCollector analytics) => MaterialApp(
       debugShowCheckedModeBanner: false,
       theme: SgApp.defaultBrocTheme(),
-      home: const _CreateForm(),
+      home: _CreateForm(analytics: analytics),
     );
 
 void main() {
@@ -164,8 +165,9 @@ void main() {
 
   testWidgets('GUI-03 · clic bouton → analytics répond → screenshot (in→out)', (tester) async {
     _size(tester);
-    SgAnalyticsCollector().clearRecentEvents();
-    await tester.pumpWidget(_formApp());
+    // Collector INJECTÉ (instance isolée — pas de singleton, pas de reset global).
+    final collector = SgAnalyticsCollector();
+    await tester.pumpWidget(_formApp(collector));
     await tester.pumpAndSettle();
 
     // INPUT : l'utilisateur saisit puis clique le vrai bouton.
@@ -173,9 +175,8 @@ void main() {
     await tester.tap(find.text('Créer'));
     await tester.pumpAndSettle();
 
-    // L'ANALYTICS a répondu correctement (le sink a enregistré l'interaction).
-    final events = SgAnalyticsCollector()
-        .recentEvents
+    // L'ANALYTICS a répondu correctement (le sink injecté a enregistré l'interaction).
+    final events = collector.recentEvents
         .where((e) => e.uri == 'broccers:employee:create:click')
         .toList();
     expect(events, isNotEmpty, reason: 'analytics n\'a pas enregistré le clic');
