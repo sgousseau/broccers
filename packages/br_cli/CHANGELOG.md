@@ -1,6 +1,6 @@
 # Changelog — br_cli
 
-## [0.2.0] — 2026-07-07 — Reconstruit sur sg_cli
+## [0.9.0] — 2026-07-07 — Reconstruit sur sg_cli + TUI capturable
 ### Changed
 - **CLI reconstruit sur le framework `sg_cli`** (`SgCommandExecutor` + `SgCliCommand`)
   au lieu de `package:args`. Sortie propre ✓/✗ + JSON indenté.

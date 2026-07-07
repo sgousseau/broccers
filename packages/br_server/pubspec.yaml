@@ -1,6 +1,6 @@
 name: br_server
 description: Broccers — Backend Dart shelf (REST + SQLite + PIN auth + PDF + Claude + TestControlServer).
-version: 0.1.0
+version: 0.9.0
 publish_to: none
 
 resolution: workspace
@@ -27,6 +27,9 @@ dependencies:
 dev_dependencies:
   test: ^1.25.0
   lints: ^5.0.0
+  # Pour piloter/capturer la TUI dans le cahier (brTuiFetch/brTuiRender).
+  br_cli:
+    path: ../br_cli
   # Canon SG de cahier de test (producer + générateurs HTML/JSON/JUnit).
   sg_test_report:
     git:

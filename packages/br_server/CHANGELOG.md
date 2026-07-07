@@ -1,6 +1,6 @@
 # Changelog — br_server
 
-## [Unreleased] — 2026-07-07 — Migration SG frameworks
+## [0.9.0] — 2026-07-07 — Migration SG frameworks
 ### Changed
 - **Génération d'IDs via `SgUuidV7`** (port `SgIdPort` de `sg_core`, réexporté par
   br_core) au lieu de `uuid.v4()`. Les IDs (`sh-`, `seg-`, `evt-`, `card-`, `emp-`…)

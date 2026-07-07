@@ -1,19 +1,19 @@
 {
   "run": {
-    "id": "cahier-1783416328326",
-    "startedAt": "2026-07-07T11:25:28.326654",
-    "completedAt": "2026-07-07T11:25:29.941730",
+    "id": "cahier-1783417854334",
+    "startedAt": "2026-07-07T11:50:54.334853",
+    "completedAt": "2026-07-07T11:50:56.009103",
     "durationSeconds": 1,
     "status": "ok",
-    "totalSuites": 14,
-    "passedSuites": 14,
+    "totalSuites": 15,
+    "passedSuites": 15,
     "failedSuites": 0,
-    "totalTests": 70,
-    "passedTests": 67,
+    "totalTests": 72,
+    "passedTests": 69,
     "failedTests": 0,
     "skippedTests": 3,
-    "gitSha": "9d0a18d",
-    "gitBranch": "main",
+    "gitSha": "422f8bf",
+    "gitBranch": "feat/sg-frameworks-cli-tui-cahier",
     "notes": "Cahier E2E — méthode SG (dart test, serveur in-process)."
   },
   "suites": [
@@ -654,6 +654,61 @@
     {
       "id": 7,
       "app": "broccers",
+      "name": "TUI",
+      "cahier": "TUI",
+      "tier": "A",
+      "filePath": "TUI",
+      "passed": true,
+      "total": 2,
+      "passedCount": 2,
+      "failedCount": 0,
+      "durationMs": 0,
+      "cases": [
+        {
+          "id": 35,
+          "name": "TUI-01 · la TUI lit via le control server et rend l'équipe créée",
+          "passed": true,
+          "skipped": false,
+          "failReason": null,
+          "testOrder": 1,
+          "specRefs": [
+            {
+              "refType": "cahier",
+              "refValue": "TUI-01"
+            }
+          ],
+          "screenshots": [
+            {
+              "fileName": "tui-dashboard.svg",
+              "description": "Frame TUI réelle — équipe + KPIs lus depuis le serveur",
+              "byteSize": null,
+              "sha256": null,
+              "stepOrder": 1
+            }
+          ],
+          "actions": []
+        },
+        {
+          "id": 36,
+          "name": "TUI-02 · les compteurs rendus correspondent à l'état serveur",
+          "passed": true,
+          "skipped": false,
+          "failReason": null,
+          "testOrder": 2,
+          "specRefs": [
+            {
+              "refType": "cahier",
+              "refValue": "TUI-02"
+            }
+          ],
+          "screenshots": [],
+          "actions": []
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "app": "broccers",
       "name": "Cuisine",
       "cahier": "CUI",
       "tier": "A",
@@ -665,7 +720,7 @@
       "durationMs": 0,
       "cases": [
         {
-          "id": 35,
+          "id": 37,
           "name": "KIT-01 · parser un ticket (IA — gracieux)",
           "passed": true,
           "skipped": false,
@@ -681,7 +736,7 @@
           "actions": []
         },
         {
-          "id": 36,
+          "id": 38,
           "name": "KIT-02 · lister les tickets",
           "passed": true,
           "skipped": false,
@@ -697,7 +752,7 @@
           "actions": []
         },
         {
-          "id": 37,
+          "id": 39,
           "name": "KIT-03 · récupérer un ticket",
           "passed": false,
           "skipped": true,
@@ -713,7 +768,7 @@
           "actions": []
         },
         {
-          "id": 38,
+          "id": 40,
           "name": "KIT-04 · envoyer le ticket en cuisine",
           "passed": false,
           "skipped": true,
@@ -729,7 +784,7 @@
           "actions": []
         },
         {
-          "id": 39,
+          "id": 41,
           "name": "KIT-05 · lister les tâches de cuisson",
           "passed": true,
           "skipped": false,
@@ -747,7 +802,7 @@
       ]
     },
     {
-      "id": 8,
+      "id": 9,
       "app": "broccers",
       "name": "Courses",
       "cahier": "COU",
@@ -760,7 +815,7 @@
       "durationMs": 0,
       "cases": [
         {
-          "id": 40,
+          "id": 42,
           "name": "SHO-01 · créer une liste de courses",
           "passed": true,
           "skipped": false,
@@ -776,7 +831,7 @@
           "actions": []
         },
         {
-          "id": 41,
+          "id": 43,
           "name": "SHO-02 · ajouter un article",
           "passed": true,
           "skipped": false,
@@ -792,7 +847,7 @@
           "actions": []
         },
         {
-          "id": 42,
+          "id": 44,
           "name": "SHO-03 · lister les articles",
           "passed": true,
           "skipped": false,
@@ -808,7 +863,7 @@
           "actions": []
         },
         {
-          "id": 43,
+          "id": 45,
           "name": "SHO-04 · cocher un article",
           "passed": true,
           "skipped": false,
@@ -824,7 +879,7 @@
           "actions": []
         },
         {
-          "id": 44,
+          "id": 46,
           "name": "SHO-05 · décocher un article",
           "passed": true,
           "skipped": false,
@@ -840,7 +895,7 @@
           "actions": []
         },
         {
-          "id": 45,
+          "id": 47,
           "name": "SHO-06 · créer un fournisseur",
           "passed": true,
           "skipped": false,
@@ -856,7 +911,7 @@
           "actions": []
         },
         {
-          "id": 46,
+          "id": 48,
           "name": "SHO-07 · lister les fournisseurs",
           "passed": true,
           "skipped": false,
@@ -874,7 +929,7 @@
       ]
     },
     {
-      "id": 9,
+      "id": 10,
       "app": "broccers",
       "name": "Économie",
       "cahier": "CON",
@@ -887,7 +942,7 @@
       "durationMs": 0,
       "cases": [
         {
-          "id": 47,
+          "id": 49,
           "name": "ECO-01 · définir un taux horaire",
           "passed": true,
           "skipped": false,
@@ -903,7 +958,7 @@
           "actions": []
         },
         {
-          "id": 48,
+          "id": 50,
           "name": "ECO-02 · lister les taux",
           "passed": true,
           "skipped": false,
@@ -919,7 +974,7 @@
           "actions": []
         },
         {
-          "id": 49,
+          "id": 51,
           "name": "ECO-03 · enregistrer une conso staff",
           "passed": true,
           "skipped": false,
@@ -935,7 +990,7 @@
           "actions": []
         },
         {
-          "id": 50,
+          "id": 52,
           "name": "ECO-04 · coût d'un shift",
           "passed": true,
           "skipped": false,
@@ -951,7 +1006,7 @@
           "actions": []
         },
         {
-          "id": 51,
+          "id": 53,
           "name": "ECO-05 · pourboire sur un shift",
           "passed": true,
           "skipped": false,
@@ -969,7 +1024,7 @@
       ]
     },
     {
-      "id": 10,
+      "id": 11,
       "app": "broccers",
       "name": "IA",
       "cahier": "IAX",
@@ -982,7 +1037,7 @@
       "durationMs": 0,
       "cases": [
         {
-          "id": 52,
+          "id": 54,
           "name": "IA-01 · question IA gérée gracieusement",
           "passed": true,
           "skipped": false,
@@ -998,7 +1053,7 @@
           "actions": []
         },
         {
-          "id": 53,
+          "id": 55,
           "name": "IA-02 · briefing géré gracieusement",
           "passed": true,
           "skipped": false,
@@ -1014,7 +1069,7 @@
           "actions": []
         },
         {
-          "id": 54,
+          "id": 56,
           "name": "IA-03 · onboarding generate (IA — gracieux)",
           "passed": true,
           "skipped": false,
@@ -1030,7 +1085,7 @@
           "actions": []
         },
         {
-          "id": 55,
+          "id": 57,
           "name": "IA-04 · onboarding list",
           "passed": true,
           "skipped": false,
@@ -1046,7 +1101,7 @@
           "actions": []
         },
         {
-          "id": 56,
+          "id": 58,
           "name": "IA-05 · onboarding check",
           "passed": false,
           "skipped": true,
@@ -1064,7 +1119,7 @@
       ]
     },
     {
-      "id": 11,
+      "id": 12,
       "app": "broccers",
       "name": "Journal",
       "cahier": "JOU",
@@ -1077,7 +1132,7 @@
       "durationMs": 0,
       "cases": [
         {
-          "id": 57,
+          "id": 59,
           "name": "JRN-01 · événements enregistrés (>=1)",
           "passed": true,
           "skipped": false,
@@ -1093,7 +1148,7 @@
           "actions": []
         },
         {
-          "id": 58,
+          "id": 60,
           "name": "JRN-02 · actor/action présents",
           "passed": true,
           "skipped": false,
@@ -1109,7 +1164,7 @@
           "actions": []
         },
         {
-          "id": 59,
+          "id": 61,
           "name": "JRN-03 · id d'événement = UUID v7 triable",
           "passed": true,
           "skipped": false,
@@ -1125,7 +1180,7 @@
           "actions": []
         },
         {
-          "id": 60,
+          "id": 62,
           "name": "JRN-04 · filtre par action",
           "passed": true,
           "skipped": false,
@@ -1143,7 +1198,7 @@
       ]
     },
     {
-      "id": 12,
+      "id": 13,
       "app": "broccers",
       "name": "Intégration SG",
       "cahier": "INT",
@@ -1156,7 +1211,7 @@
       "durationMs": 0,
       "cases": [
         {
-          "id": 61,
+          "id": 63,
           "name": "SG-01 · IDs shift en UUID v7",
           "passed": true,
           "skipped": false,
@@ -1172,7 +1227,7 @@
           "actions": []
         },
         {
-          "id": 62,
+          "id": 64,
           "name": "SG-02 · Result success = {type,result}",
           "passed": true,
           "skipped": false,
@@ -1188,7 +1243,7 @@
           "actions": []
         },
         {
-          "id": 63,
+          "id": 65,
           "name": "SG-03 · échec = {type,message}",
           "passed": true,
           "skipped": false,
@@ -1206,7 +1261,7 @@
       ]
     },
     {
-      "id": 13,
+      "id": 14,
       "app": "broccers",
       "name": "REST",
       "cahier": "RES",
@@ -1219,7 +1274,7 @@
       "durationMs": 0,
       "cases": [
         {
-          "id": 64,
+          "id": 66,
           "name": "RST-01 · GET /api/employees",
           "passed": true,
           "skipped": false,
@@ -1235,7 +1290,7 @@
           "actions": []
         },
         {
-          "id": 65,
+          "id": 67,
           "name": "RST-02 · GET /api/events",
           "passed": true,
           "skipped": false,
@@ -1251,7 +1306,7 @@
           "actions": []
         },
         {
-          "id": 66,
+          "id": 68,
           "name": "RST-03 · GET /api/menu/cards",
           "passed": true,
           "skipped": false,
@@ -1267,7 +1322,7 @@
           "actions": []
         },
         {
-          "id": 67,
+          "id": 69,
           "name": "RST-04 · GET /api/settings",
           "passed": true,
           "skipped": false,
@@ -1283,7 +1338,7 @@
           "actions": []
         },
         {
-          "id": 68,
+          "id": 70,
           "name": "RST-05 · GET /api/shopping/lists",
           "passed": true,
           "skipped": false,
@@ -1299,7 +1354,7 @@
           "actions": []
         },
         {
-          "id": 69,
+          "id": 71,
           "name": "RST-06 · GET /api/system/db-info",
           "passed": true,
           "skipped": false,
@@ -1317,7 +1372,7 @@
       ]
     },
     {
-      "id": 14,
+      "id": 15,
       "app": "broccers",
       "name": "Conformité",
       "cahier": "CON",
@@ -1330,7 +1385,7 @@
       "durationMs": 0,
       "cases": [
         {
-          "id": 70,
+          "id": 72,
           "name": "COV-01 · toute commande du registre est exercée",
           "passed": true,
           "skipped": false,

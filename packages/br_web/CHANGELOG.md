@@ -1,6 +1,6 @@
 # Changelog — br_web
 
-## [0.8.0] — 2026-07-07 — Intégration sg_ui
+## [0.9.0] — 2026-07-07 — Intégration sg_ui
 ### Changed
 - **sg_ui / sg_responsive / flutter_riverpod câblés** dans br_web (les blocages
   historiques sont levés : `sg_core` est pure-Dart et les membres du workspace

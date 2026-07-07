@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1129" height="326" viewBox="0 0 1129 326" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="12">
+<rect width="1129" height="326" rx="8" fill="#14100f"/>
+<rect width="1129" height="28" rx="8" fill="#241b1b"/>
+<circle cx="16" cy="14" r="5" fill="#ff5f56"/><circle cx="34" cy="14" r="5" fill="#ffbd2e"/><circle cx="52" cy="14" r="5" fill="#27c93f"/>
+<text x="564.5" y="18" text-anchor="middle" fill="#8a7f7f">br-tui · dashboard</text>
+<text x="14.0" y="40" fill="#f5ebd6" xml:space="preserve"> 🍺 BROCCERS • Monitoring live                            11:50:55 • http://127.0.0.1:41867 </text>
+<text x="14.0" y="74" fill="#f5ebd6" xml:space="preserve">  📊 Vue d'ensemble</text>
+<text x="14.0" y="91" fill="#f5ebd6" xml:space="preserve">    👥 Employés 1     🟢 Shifts actifs 1/1     🍽️  Cartes 1 (1 publiée·s)</text>
+<text x="14.0" y="108" fill="#f5ebd6" xml:space="preserve">    🛒 Listes courses 0     ❓ Questions IA 0     ⚙ PDF:pdf-dart-3.11 • IA:claude-opus-4-7</text>
+<text x="14.0" y="142" fill="#f5ebd6" xml:space="preserve">  Équipe ────────────────────────────────────────────────────────────────────────────────</text>
+<text x="14.0" y="159" fill="#f5ebd6" xml:space="preserve">    • Marie Cook       cook, server, bartender (défaut: cook)</text>
+<text x="14.0" y="193" fill="#f5ebd6" xml:space="preserve">  Journal — observability bienveillante ─────────────────────────────────────────────────</text>
+<text x="14.0" y="210" fill="#f5ebd6" xml:space="preserve">    11:50  manager:m1       segment.role_changed   → shift:sh-019f3bfc-dbe5-76ea-9522-8eb70abe5a55</text>
+<text x="14.0" y="227" fill="#f5ebd6" xml:space="preserve">    11:50  employee:emp-019f3bfc-db91-7f6c-8b87-f67dc1daf908 shift.started          → shift:sh-019f3bfc-dbe5-76ea-9522-8eb70abe5a55</text>
+<text x="14.0" y="244" fill="#f5ebd6" xml:space="preserve">    11:50  manager:m1       employee.weekly_changed → employee:emp-019f3bfc-db91-7f6c-8b87-f67dc1daf908</text>
+<text x="14.0" y="261" fill="#f5ebd6" xml:space="preserve">    11:50  manager:m1       employee.roles_changed → employee:emp-019f3bfc-db91-7f6c-8b87-f67dc1daf908</text>
+<text x="14.0" y="295" fill="#f5ebd6" xml:space="preserve">  [q] quitter   [r] rafraîchir   • maj auto 2 s (il y a 0s)</text>
+</svg>

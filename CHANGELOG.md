@@ -1,6 +1,6 @@
 # Changelog — Broccers
 
-## [Unreleased] — 2026-07-07 — Migration frameworks SG + CLI/TUI
+## [0.9.0] — 2026-07-07 — Migration frameworks SG + CLI/TUI + cahier canon
 
 ### sg-packages (framework)
 - **`sg_core` rendu pure-Dart** : retrait de la dép `flutter` inutile (0 import

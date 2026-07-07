@@ -7,3 +7,4 @@ library br_cli;
 
 export 'src/api_client.dart';
 export 'src/cli.dart';
+export 'src/tui.dart';

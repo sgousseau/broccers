@@ -1,6 +1,6 @@
 # Changelog — br_core
 
-## [Unreleased] — 2026-07-07 — Migration SG frameworks
+## [0.9.0] — 2026-07-07 — Migration SG frameworks
 ### Changed
 - **`Result<T,E>` vient désormais de `sg_core`** (pure-Dart) au lieu de la copie
   inline. `src/result.dart` ré-exporte `Result/Success/Failure` + ajoute l'alias

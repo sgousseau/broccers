@@ -19,6 +19,18 @@ final Map<String, String> state = {};
 final List<Map<String, dynamic>> results = [];
 /// Groupes de commandes réellement exercés (pour le coverage guard).
 final Set<String> exercisedGroups = {};
+
+/// Screenshots (preuves visuelles) rattachés à un cas, par id de cas.
+final Map<String, List<SgScreenshotSpec>> shots = {};
+
+/// Rattache une preuve visuelle (fichier écrit dans docs/cahier-shots/) à un cas.
+void attachShot(String caseId, String fileName, {String? description}) {
+  (shots[caseId] ??= []).add(SgScreenshotSpec(
+    fileName: fileName,
+    description: description,
+    byteSize: null,
+  ));
+}
 DateTime? runStartedAt;
 String? _detail;
 
@@ -152,14 +164,17 @@ Future<void> emitReport() async {
       skipped: st == 'SKIP',
       failReason: st == 'PASS' ? null : (r['detail'] as String),
       specRefs: [SgSpecRefSpec('cahier', r['id'] as String)],
+      screenshots: shots[r['id'] as String] ?? const [],
     );
   }
 
   final snap = builder.build(completedAt: DateTime.now());
   await Directory(outDir).create(recursive: true);
   await File('$outDir/cahier-de-test.html').writeAsString(
-      const SgTestReportHtmlGenerator(title: 'Broccers — Cahier de test')
-          .render(snap));
+      SgTestReportHtmlGenerator(
+        title: 'Broccers — Cahier de test',
+        screenshotPathBuilder: (app, fileName) => 'cahier-shots/$fileName',
+      ).render(snap));
   await File('$outDir/cahier-de-test.json')
       .writeAsString(const SgTestReportJsonGenerator().render(snap));
   await File('$outDir/cahier-de-test.xml')

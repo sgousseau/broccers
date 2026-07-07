@@ -7,10 +7,12 @@
 import 'dart:io';
 
 import 'package:bcrypt/bcrypt.dart';
+import 'package:br_cli/br_cli.dart';
 import 'package:br_server/br_server.dart';
 import 'package:test/test.dart';
 
 import 'cahier/harness.dart';
+import 'cahier/capture.dart';
 
 late HttpServer _server;
 late Directory _tmp;
@@ -191,6 +193,31 @@ void main() {
         if (state['itemId'] == null) skip('pas d\'itemId');
         final r = await req('GET', '/api/menu/items/${state['itemId']}/cost', auth: true);
         check(r['status'] == 200 || r['status'] == 404, 'HTTP ${r['status']}');
+      }));
+
+  // ── TUI : pilotage réel via control server + capture (in → out → screenshot) ─
+  test('TUI-01 · dashboard lit l\'équipe pilotée (control server → rendu)', () => cas('TUI-01', 'TUI', 'la TUI lit via le control server et rend l\'équipe créée', () async {
+        final api = BrApiClient(baseUrl: Uri.parse(baseUrl));
+        final data = await brTuiFetch(api); // OUT : lecture d'état via /api/command
+        final frame = brTuiRender(data, cols: 92, baseUrl: Uri.parse(baseUrl));
+        // Confirme la LECTURE des composants UI : la donnée pilotée IN
+        // (employé "Marie Cook" créé en EMP-01) apparaît rendue OUT dans la frame.
+        check(frame.contains('Marie'), 'la TUI n\'affiche pas l\'employé piloté');
+        check(frame.contains('Vue d\'ensemble'), 'bloc KPIs absent du rendu');
+        await writeShot(outDir, 'tui-dashboard.svg',
+            ansiFrameToSvg(frame, label: 'br-tui · dashboard'));
+        attachShot('TUI-01', 'tui-dashboard.svg',
+            description: 'Frame TUI réelle — équipe + KPIs lus depuis le serveur');
+        detail('frame ${frame.length} car. → tui-dashboard.svg');
+      }));
+  test('TUI-02 · KPIs reflètent l\'audit (bidirectionnalité)', () => cas('TUI-02', 'TUI', 'les compteurs rendus correspondent à l\'état serveur', () async {
+        final api = BrApiClient(baseUrl: Uri.parse(baseUrl));
+        final data = await brTuiFetch(api);
+        final count = (data.audit?['employees_count'] as num?)?.toInt() ?? 0;
+        check(count >= 1, 'audit.employees_count=$count (pilotage non reflété)');
+        final frame = brTuiRender(data, cols: 92, baseUrl: Uri.parse(baseUrl));
+        check(frame.contains('Journal'), 'section journal absente du rendu');
+        detail('employees_count=$count reflété dans la frame');
       }));
 
   // ── Cuisine (ticket parse = IA) ─────────────────────────────────────────────

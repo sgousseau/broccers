@@ -1,6 +1,6 @@
 name: br_web
 description: Broccers — Frontend Flutter Web (PWA) sur sg_ui + Riverpod (migration progressive).
-version: 0.8.0
+version: 0.9.0
 publish_to: none
 
 resolution: workspace
